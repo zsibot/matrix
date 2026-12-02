@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mujoco model="matrix_industrial_yard">
+  <compiler angle="degree"/>
+  <asset>
+    <texture name="concrete_color" type="2d" file="textures/concrete.png"/>
+    <texture name="brick_color" type="2d" file="textures/brick.png"/>
+    <texture name="treadplate_color" type="2d" file="textures/treadplate.png"/>
+
+    <material name="yard_concrete" texture="concrete_color" texuniform="true"
+              texrepeat="0.8 0.8" roughness="0.92" metallic="0"/>
+    <material name="yard_brick" texture="brick_color" texuniform="true"
+              texrepeat="1.33 1.33" roughness="0.86" metallic="0"/>
+    <material name="yard_treadplate" texture="treadplate_color" texuniform="true"
+              texrepeat="4 4" roughness="0.48" metallic="0.62"/>
+  </asset>
+
+  <worldbody>
+    <!-- Z = 0 is the ground. Leave room for the robot around the origin. -->
+    <geom name="ground" type="plane" pos="0 0 0" size="14 14 0.10"
+          material="yard_concrete" friction="1 0.005 0.0001"/>
+
+    <!-- Box size is the half-length, half-width and half-height in metres. -->
+    <geom name="steel_step" type="box" pos="1.55 -1.05 0.12" size="0.44 0.36 0.12"
+          material="yard_treadplate"/>
+    <geom name="steel_ramp" type="box" pos="2.05 0.95 0.11" size="0.85 0.46 0.075"
+          euler="0 -12 0" material="yard_treadplate"/>
+    <geom name="safety_bollard" type="cylinder" pos="2.85 -1.06 0.36" size="0.13 0.36"
+          rgba="0.82 0.40 0.03 1"/>
+
+    <!-- A clear central opening connects the starting lane to the far side. -->
+    <geom name="back_wall_left" type="box" pos="4.75 2.04 1.05" size="0.14 1.40 1.05"
+          material="yard_brick"/>
+    <geom name="back_wall_right" type="box" pos="4.75 -2.04 1.05" size="0.14 1.40 1.05"
+          material="yard_brick"/>
+    <geom name="gate_lintel" type="box" pos="4.75 0 1.99" size="0.14 0.64 0.11"
+          material="yard_treadplate"/>
+    <geom name="left_wall" type="box" pos="3.02 3.31 0.78" size="1.60 0.13 0.78"
+          material="yard_brick"/>
+    <geom name="right_wall" type="box" pos="3.02 -3.31 0.78" size="1.60 0.13 0.78"
+          material="yard_brick"/>
+  </worldbody>
+</mujoco>

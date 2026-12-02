@@ -1,172 +1,110 @@
 <div align="center">
 
-<p><strong>English</strong> | <a href="docs/README_CN.md">Simplified Chinese</a></p>
+**English** · [简体中文](docs/README_CN.md)
 
 # MATRiX
 
-**A High-Fidelity Robot Simulation Platform Powered by Unreal Engine and MuJoCo**
+**High-fidelity robot simulation with Unreal Engine rendering and MuJoCo physics.**
 
-<img src="demo_gif/Forest.png" alt="A quadruped robot exploring a high-fidelity forest in MATRiX" width="800"/>
+<img src="demo_gif/Forest.png" alt="A quadruped robot on a forest trail rendered in MATRiX" width="800"/>
 
-[Why MATRiX](#why-matrix) · [Promotional Demo](#-promotional-demo) · [Quick Start](#-quick-start) · [Documentation](#-documentation) · [Robots & Maps](docs/Robots_and_Maps.md)
+[Quick start](#quick-start) · [Why MATRiX](#why-matrix) · [Simulation demos](#simulation-demos) · [Documentation](#documentation)
 
 </div>
 
-MATRiX is a runtime-first robot simulation platform that combines Unreal Engine 5 rendering with MuJoCo dynamics in one workflow. Load an MJCF/XML robot directly, assemble a calibrated sensor suite, run built-in motion control, and stream ROS 2-compatible data over Zenoh—without installing ROS 2 for the core simulator.
+## Quick start
 
-> [!IMPORTANT]
-> The current release is **v1.1.2** and provides a Linux x86_64 runtime. Install a suitable graphics driver before running it; the simulator is not limited to Ubuntu 22.04. Requirements of optional external controllers depend on the separately downloaded version.
+- **[BOS complete archive](http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/MATRiX_v1.5.0_Linux_opensource.tar.gz)**. Download one archive and extract it directly.
+- **[GitHub Release parts](https://github.com/zsibot/matrix/releases/tag/v1.5.0)**. Download all four parts and join them before extracting. [Join command](docs/Release_Download.md#github-release-parts)
+
+MATRiX 1.5.0 · Linux x86_64 Shipping · 7.57 GB Base · 31 separately downloadable maps · [Release notes](docs/Release_Notes.md)
+
+Once you have the complete archive, open a Linux terminal in the directory containing it. The simulator requires a working Vulkan driver.
+
+```bash
+tar -xzf MATRiX_v1.5.0_Linux_opensource.tar.gz &&
+  cd MATRiX_v1.5.0 && ./UeSim.sh
+```
+
+After launch, download a map in Resource Center and enter the simulation. The default robot is `xgb` with built-in motion control. To collect sensor data, first apply `config_default.json` or another sensor preset.
+
+[First-run guide](docs/Getting_Started.md) · [Resume a download](docs/Release_Download.md#download-and-resume) · [Optional SHA-256 verification](docs/Release_Download.md#optional-sha-256-verification)
 
 ## Why MATRiX
 
-| From model to algorithm | What MATRiX provides |
+MATRiX brings robot models, virtual sensors, and motion control into one simulation. Load a MuJoCo MJCF/XML robot, configure its sensors, and stream ROS 2-compatible data over Zenoh to perception, navigation, and control tools. The core simulator runs independently of ROS 2.
+
+| Capability | What it enables |
 |---|---|
-| **Bring up robots faster** | Load MJCF/XML at runtime and configure robots, initial poses, sensors, topics, and control mode through JSON instead of rebuilding the simulator for every model. |
-| **Test perception with sensor realism** | RGB, semantic ground truth, infrared, GPU depth, panorama, fisheye, generic LiDAR, Mid360, Airy, IMU, GPS, and odometry; camera calibration, Brown-Conrady and Kannala-Brandt distortion, LiDAR scan timing, and motion distortion are modeled in the simulation path. |
-| **Keep multi-sensor data coherent** | A unified ROS 2 time model supports stable UTC, Unreal simulation time, external `/clock`, and fixed-step time. Camera and LiDAR can share hardware-style trigger groups and timestamps. |
-| **Move from simulation control to controller integration** | MuJoCo runs on a dedicated worker with a 500 Hz target. Built-in motion control is enabled by default (`inside_mc=true`), while the optional external `robot_mc` uses the same simulated-hardware ABI; joint and actuator targets are constrained by the active MuJoCo model. |
-| **Use ROS-compatible data without a ROS dependency** | Zenoh publishes ROS 2-compatible CDR messages such as compressed images and `PointCloud2`. The simulator can run standalone, while ROS 2 bridges remain optional. |
-| **Scale scenes independently from the base runtime** | The launcher updates a validated remote map catalog, detects mounted content, and downloads map DLCs on demand. Standard UE scenes, dynamic actors, Gaussian-splatting content, and Pixel Streaming 2 can share the same runtime. |
-| **Debug with tools already in the release** | Sensor receiver, topic monitor, LiDAR-camera projection, categorized XY bounding boxes, fisheye projection, recording/replay, gimbal control, motion-control UDP tests, spawn tests, and voice-message tests are included under `Tools/`. |
+| **Realistic environments and contact physics** | Unreal Engine renders materials, lighting, and camera views. MuJoCo models robot dynamics, terrain contact, and collisions for perception and locomotion tests in the same scene. |
+| **Robot models loaded at runtime** | Import MJCF/XML and configure the initial pose, sensors, topics, and control mode through JSON. Reuse the same runtime as you switch robots and experiment configurations. |
+| **High-rate physics and flexible motion control** | The dedicated MuJoCo worker targets 500 Hz. Built-in motion control is available for supported robots. An external controller can use a shared-memory simulated hardware interface. [Motion control](docs/Motion_Control.md) |
+| **Calibrated, synchronized perception** | Use RGB, semantic, infrared, GPU depth, panoramic and fisheye cameras alongside LiDAR, IMU, GPS, and odometry. Configure lens calibration and distortion, camera–LiDAR capture timing, and LiDAR scan timing and motion distortion. [Sensor presets](docs/Sensor_Schemes.md) |
+| **ROS 2-compatible data over Zenoh** | Publish CDR-encoded messages such as compressed images and `PointCloud2` with configurable topics and shared simulation timestamps. The simulator runs standalone and can connect to ROS 2 through an optional bridge. |
+| **Expandable scenes and remote viewing** | Install city, indoor, and outdoor maps on demand, including a Gaussian-splatting scene. Load your own MJCF environment with geometry, collisions, and textures. Pixel Streaming 2 can display a running simulation in a browser. [Map gallery](docs/Robots_and_Maps.md#map-previews) · [Custom scenes](docs/Map_Startup.md) · [Pixel Streaming](docs/pixelstreaming_tutorial.md) |
+| **Tools for debugging and repeatable tests** | Monitor topics, inspect sensor output, project point clouds and bounding boxes, record and replay data, and test gimbal and motion-control interfaces. [Python tools](Tools/README.md) |
 
-## 🎥 Promotional Demo
+MATRiX is used for perception, SLAM and sensor fusion, synthetic-data collection, and motion-control development. Reusable launch profiles and Vulkan offscreen rendering support controller regression and repeatable multi-scene experiments.
 
-<div align="center">
-  <img src="demo_gif/demo.gif" alt="Selecting a robot and starting a MATRiX simulation" width="800"/>
-  <p>
-    <strong>MATRiX 2.0 Simulation Showcase</strong><br/>
-    <sub>Robot selection · High-fidelity environments · Multi-robot simulation · Reinforcement learning · Real-world scene reconstruction</sub>
-  </p>
-</div>
+## Simulation demos
 
-## ✨ Core Capabilities
+<p align="center">
+  <img src="demo_gif/demo.gif" alt="MATRiX footage showing robot selection and simulation in different scenes" width="640"/><br/>
+  <sub>Platform demo · Robot selection and simulation across environments</sub>
+</p>
 
-- **Runtime robot onboarding:** MJCF/XML loading, custom models, visual/collision binding, and reusable sensor schemes without baking every robot into a separate package.
-- **High-rate physics and control:** Dedicated MuJoCo simulation worker, 500 Hz target control/hardware loops, command timeout handling, and model-derived joint/actuator limit enforcement.
-- **Calibrated perception:** GPU scene depth, asynchronous GPU readback and encoding, perspective and fisheye lens models, synchronized capture, and LiDAR per-point timing/motion-distortion support.
-- **Open data plane:** Zenoh publish/subscribe with ROS 2-compatible message layouts, configurable key expressions, unified timestamps, and optional LAN state/event synchronization.
-- **Flexible control architecture:** Built-in motion control for a ready-to-run experience, or a separately downloaded external controller through the original shared-memory hardware interface—selected with one configuration switch.
-- **Expandable environments:** Dynamic map catalog updates, automatic DLC download and mounting, runtime map detection, Gaussian-splatting rendering, crowds/vehicles, and Pixel Streaming 2.
-- **Developer-facing workflow:** JSON and graphical sensor configuration plus Linux tools for data inspection, projection, bounding boxes, gimbal control, and protocol testing.
-
-### Built for
-
-- Perception, SLAM, sensor-fusion, and synthetic-data development.
-- Locomotion, whole-body control, reinforcement learning, and controller regression.
-- Simulated-hardware and external-controller integration before physical-robot deployment.
-- Multi-scene testing, remote demonstrations, and browser-based visualization.
-
-## 🎬 Simulation Gallery
-
-<div align="center">
 <table>
-<tr>
-<td align="center"><img src="demo_gif/Town10.gif" alt="Quadruped robot navigating a Town10 city street" width="360"/><br/><sub>Town10 · Urban Robot Navigation</sub></td>
-<td align="center"><img src="demo_gif/Venice.gif" alt="Venice simulation with RGB and sensor views" width="360"/><br/><sub>Venice · RGB and Sensor Visualization</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="demo_gif/whmap.gif" alt="Robot simulation in a sunlit warehouse" width="360"/><br/><sub>Warehouse · Industrial Lighting and Scale</sub></td>
-<td align="center"><img src="demo_gif/Yardmap.gif" alt="Quadruped robot moving through a courtyard" width="360"/><br/><sub>Courtyard · Locomotion Near Steps</sub></td>
-</tr>
+  <tr>
+    <td align="center">
+      <img src="demo_gif/Town10.gif" alt="A quadruped moves down a Town10 city street" width="360"/><br/>
+      <sub>Town10 · Robot locomotion on city streets</sub>
+    </td>
+    <td align="center">
+      <img src="demo_gif/Venice.gif" alt="Venice simulation with RGB, depth, and point-cloud views" width="360"/><br/>
+      <sub>Venice · RGB, depth, and point-cloud visualization</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="demo_gif/whmap.gif" alt="A robot moves through a warehouse with strong sunlight and shadows" width="360"/><br/>
+      <sub>Warehouse · Indoor lighting and shadows</sub>
+    </td>
+    <td align="center">
+      <img src="demo_gif/Yardmap.gif" alt="A quadruped moves near courtyard steps" width="360"/><br/>
+      <sub>Courtyard · Locomotion near steps</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="demo_gif/rviz2.png" alt="RViz displays simulated camera images and a 3D point cloud" width="360"/><br/>
+      <sub>RViz · Camera and LiDAR data</sub>
+    </td>
+    <td align="center">
+      <img src="docs/map-startup/example-yard-loaded.jpg" alt="A robot in a CustomWorld scene with textured brick, concrete, and steel" width="360"/><br/>
+      <sub>CustomWorld · An imported MJCF scene with materials and collisions</sub>
+    </td>
+  </tr>
 </table>
-</div>
 
-## 🚀 Quick Start
+## Documentation
 
-1. Download MATRiX v1.1.2:
-   - [Direct Linux download](http://39.96.31.125:18080/matrix/v1.1.2/Linux/MATRiX_v1.1.2.tar.gz): complete `.tar.gz`, supports resume.
-   - [GitHub Release](https://github.com/zsibot/matrix/releases/tag/v1.1.2): download **all** `.part-*` assets and `SHA256SUMS`. Each part is below 2 GB.
-   - [Baidu Netdisk](https://pan.baidu.com/s/1dweDOFO5AzRmzY1-gEI53Q), code `118g`: **select the latest Linux version** (this guide targets v1.1.2).
-2. Extract the complete archive, or verify and extract the GitHub parts:
+| Topic | English | 中文 |
+|---|---|---|
+| Downloads and checksums | [BOS download guide](docs/Release_Download.md) | [下载与校验](docs/Release_Download_CN.md) |
+| Setup and first run | [Getting started](docs/Getting_Started.md) | [快速上手](docs/Getting_Started_CN.md) |
+| Robots and maps | [Robots and maps](docs/Robots_and_Maps.md) | [机器人与地图](docs/Robots_and_Maps_CN.md) |
+| Map DLC and custom scenes | [Map DLC](docs/Map_DLC.md) · [CLI and XML](docs/Map_Startup.md) | [地图 DLC](docs/Map_DLC_CN.md) · [命令行与 XML](docs/Map_Startup_CN.md) |
+| Sensors and motion control | [Sensor presets](docs/Sensor_Schemes.md) · [Motion control](docs/Motion_Control.md) | [传感器方案](docs/Sensor_Schemes_CN.md) · [运控](docs/Motion_Control_CN.md) |
+| Tools and support | [Python tool index](Tools/README.md) | [工具指南](docs/Python_Tools_CN.md) · [常见问题](docs/FAQ_CN.md) |
 
-```bash
-# Direct/Baidu complete archive
-tar -xzf MATRiX_v1.1.2.tar.gz
-# GitHub parts: use this instead, in a directory containing only this release's parts
-sha256sum -c SHA256SUMS && \
-  cat MATRiX_v1.1.2.tar.gz.part-* | tar -xzf -
-```
+This repository contains the public documentation, examples and companion tools. The Linux simulator, Engine and robot models are distributed in the BOS Base archive.
 
-3. Start the runtime:
+## Community
 
-```bash
-cd MATRiX_v1.1.2
-./UeSim.sh
-```
+<img src="demo_gif/wechat.png" alt="GENISOM AI WeChat assistant QR code" width="180"/>
 
-This Git repository contains documentation, Python tools and release scripts; the executable runtime, Engine and models are distributed as download assets. Cloning the repository does not install the simulator. See [download and checksum instructions](docs/Release_Download.md).
+Scan to add XinQi Robo and mention MATRiX for simulation support. See [contributing](CONTRIBUTING.md) and [security reporting](SECURITY.md) for repository issues.
 
-Defaults are `xgb`, `inside_mc=true`, and `sensor_sync_mode=true`. The initial `robot.sensors` dictionary is empty, so sensors do not publish automatically. `sensor_sync_mode=true` is retained. Load and apply `config_default.json` (IMU, odometry, GPS, RGB, depth, Airy), or another scheme, before entering the simulation and spawning the robot. See [sensor schemes](docs/Sensor_Schemes.md).
+## Acknowledgements
 
-Built-in motion control requires no external process. Optional standalone `robot_mc` remains a [separate download](https://github.com/GENISOM-AI/MATRiX_Robot_MC/releases); follow the [motion-control guide](docs/Motion_Control.md).
-
-In map selection, select **UPDATE LIST**, then **DOWNLOAD** for the required map. For manual DLC downloads, use [Baidu Netdisk](https://pan.baidu.com/s/1I87hQ9C8XzIGXgbyWk3i9A?pwd=6sth#list/path=%2F), code `6sth`; select the latest DLC compatible with your runtime. See [map DLCs](docs/Map_DLC.md).
-
-Optional Python tools (Python 3.10+) run from the extracted runtime directory:
-
-```bash
-python3 -m venv .venv
-. .venv/bin/activate
-python3 -m pip install -r Tools/requirements.txt
-python3 Tools/zenoh_sensor_receiver.py --key 'rt/**'
-```
-
-See [Getting Started](docs/Getting_Started.md) and the [tool index](Tools/README.md).
-
-## 📚 Documentation
-
-| Topic | Documentation |
-|---|---|
-| Installation and startup | [English](docs/Getting_Started.md) · [Chinese](docs/Getting_Started_CN.md) |
-| Release download and checksums | [English](docs/Release_Download.md) · [Chinese](docs/Release_Download_CN.md) |
-| Robots and environments | [English](docs/Robots_and_Maps.md) · [Chinese](docs/Robots_and_Maps_CN.md) |
-| Maps and DLCs | [English](docs/Map_DLC.md) · [Chinese](docs/Map_DLC_CN.md) |
-| Sensors and Zenoh | [Sensor and Communication (Chinese)](docs/Sensor_and_Communication_CN.md) |
-| Sensor configuration | [Sensor Configuration Tutorial](docs/Sensor_Config_Tutorial.md) |
-| Data tools | [Python Tools (Chinese)](docs/Python_Tools_CN.md) |
-| LiDAR-camera projection | [English](docs/Lidar_Camera_Projection.md) · [Chinese](docs/Lidar_Camera_Projection_CN.md) |
-| Motion control | [English](docs/Motion_Control.md) · [Chinese](docs/Motion_Control_CN.md) |
-| Controllers | [Controller Guide](docs/Controller_Guide.md) · [Chinese](docs/Controller_Guide_CN.md) |
-| Manual configuration | [Advanced Configuration (Chinese)](docs/Advanced_Configuration_CN.md) |
-| Architecture and maintenance | [Maintainer Guide](docs/MAINTAINER_GUIDE.md) |
-| Troubleshooting | [FAQ (Chinese)](docs/FAQ_CN.md) |
-| Docker | [Docker Support Status](docs/Docker_Tutorial.md) |
-| Pixel Streaming | [Pixel Streaming Guide](docs/pixelstreaming_tutorial.md) |
-| Sensor schemes and GPU LiDAR | [English](docs/Sensor_Schemes.md) · [中文](docs/Sensor_Schemes_CN.md) |
-| Fisheye projection and recording | [Fisheye (Chinese)](docs/Lidar_Fisheye_Projection_CN.md) · [Recording (Chinese)](docs/Zenoh_Recording_CN.md) |
-| Release changes | [v1.1.2 Release Notes (Chinese)](docs/Release_Notes_CN.md) |
-| Chinese documentation index | [Simplified Chinese](docs/README_CN.md) |
-
-## 💬 Community
-
-**Add the GENISOM AI WeChat assistant for MATRiX simulation discussions and support:**
-
-<div align="center">
-  <img src="demo_gif/wechat.png" alt="GENISOM AI WeChat Assistant QR Code" style="height: 320px; width: auto; margin: 0 12px;"/>
-  <p><em>Scan to add XinQi Robo; mention MATRiX to join the simulation community.</em></p>
-</div>
-
-## 🤝 Contributing
-
-Bug reports, documentation improvements, and runtime tooling changes are
-welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), and review the
-[architecture and maintainer guide](docs/MAINTAINER_GUIDE.md) before changing
-launch or release scripts. Security issues should follow [SECURITY.md](SECURITY.md)
-rather than being filed as public issues.
-
-## 🙏 Acknowledgements
-
-This project builds upon the incredible work of the following open-source projects:
-
-- [MuJoCo-Unreal-Engine-Plugin](https://github.com/oneclicklabs/MuJoCo-Unreal-Engine-Plugin)
-- [MuJoCo](https://github.com/google-deepmind/mujoco)
-- [Unreal Engine](https://github.com/EpicGames/UnrealEngine)
-- [CARLA](https://carla.org/)
-
-For semantic/RGB pairing, class IDs and display, see [Semantic camera / 语义相机](docs/Semantic_Camera.md)。
-
-XXG is hidden in open-source mode. The defaults are `xgb`, built-in motion control enabled, and no active sensors.
-
-Mirrors synchronize independently. If this version is not available there, use GitHub Release; select the latest version on Baidu Netdisk.
-
-The open-source runtime excludes `UeSim/Content/model/xxg`.
+MATRiX builds on [MuJoCo-Unreal-Engine-Plugin](https://github.com/oneclicklabs/MuJoCo-Unreal-Engine-Plugin), [MuJoCo](https://github.com/google-deepmind/mujoco), [Unreal Engine](https://github.com/EpicGames/UnrealEngine) and [CARLA](https://carla.org/).

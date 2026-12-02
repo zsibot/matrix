@@ -1,7 +1,7 @@
 # Contributing to MATRiX
 
 Thank you for helping improve MATRiX. This repository contains public
-documentation, companion Python tools, release scripts and GitHub Release metadata for the Linux simulator.
+documentation, companion Python tools, release scripts and BOS release metadata for the Linux simulator.
 The Unreal Engine source project is maintained separately, so open an issue
 before starting a change that requires engine-source modifications.
 
@@ -18,7 +18,7 @@ By participating, you agree to follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 ## Development environment
 
 Documentation changes do not require the full simulator. For runtime-related
-documentation, verify claims against the v1.1.2 Linux package and its
+documentation, verify claims against the current Linux Base and its
 corresponding source. The simulator requires Linux x86_64 and a working GPU
 driver; ROS 2 is optional. Requirements of an external controller depend on the separately downloaded version.
 
@@ -30,10 +30,9 @@ request.
 ## Change guidelines
 
 - Keep each pull request focused on one problem.
-- Use Linux paths and commands for the public v1.1.2 documentation.
+- Use Linux paths and commands for the current public release documentation.
 - Treat the root `VERSION` file as the repository release version.
-- Keep archive-part names and SHA-256 values synchronized with GitHub Release
-  assets.
+- Match the current BOS Base URL, size, SHA-256 and map index to the published release.
 - Do not document a tool, map, controller, or dependency as bundled unless it
   is present in the published package.
 - Add comments for invariants, side effects, non-obvious compatibility logic,
@@ -57,4 +56,4 @@ A pull request should contain:
 Maintainers may request that large changes be split so review and rollback
 remain practical.
 
-Run `python3 scripts/ci/check_repo.py` for the offline repository checks. Use `bash scripts/build_release.sh --help` for local release packaging.
+Run `python3 scripts/ci/check_repo.py` for the offline repository checks. See the [maintainer guide](docs/MAINTAINER_GUIDE.md) for BOS release verification.

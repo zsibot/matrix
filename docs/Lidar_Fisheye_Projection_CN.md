@@ -2,16 +2,20 @@
 
 入口为 `visualize_lidar_fisheye_projection.py`，需要同目录的
 `visualize_lidar_camera_projection.py`、`fisheye_surround_viewer.py` 和
-`fisheye_bbox_overlay.py`。在 MATRiX 发布包根目录执行：
+`fisheye_bbox_overlay.py`。在发行包根目录执行：
 
-```bash
-python3 -m pip install numpy opencv-python eclipse-zenoh
-python3 Tools/visualize_lidar_fisheye_projection.py --check-only
-python3 Tools/visualize_lidar_fisheye_projection.py
+```powershell
+python -m pip install numpy opencv-python eclipse-zenoh
+python Tools/visualize_lidar_fisheye_projection.py --check-only
+python Tools/visualize_lidar_fisheye_projection.py
 ```
 
 默认读取 `UeSim/Content/model/config/sensors/config_surround4_airy_calibration_approx.json`，
 默认四路相机拼成 2×2 窗口，连接 `tcp/127.0.0.1:7447`。
+
+UE 在联网页直接点击“下一步”时保持默认 7447。创建或加入房间时，默认本地 router 会分配独立端口；
+从对应 `Saved/Instances/<PID>_<随机ID>/config.json` 的 `robot.zenoh_router` 读取地址，
+通过 `--connect tcp/127.0.0.1:实际端口` 指定连接。显式配置的非默认 router 地址保持不变。
 
 | 左列 | 右列 |
 | --- | --- |
@@ -27,10 +31,10 @@ python3 Tools/visualize_lidar_fisheye_projection.py
 
 指定相机名称可切回单路窗口：
 
-```bash
-python3 Tools/visualize_lidar_fisheye_projection.py --camera-name surround_rear --lidar-name rear_lidar
-python3 Tools/visualize_lidar_fisheye_projection.py --camera-name surround_left --lidar-name front_lidar
-python3 Tools/visualize_lidar_fisheye_projection.py --camera-name surround_right --lidar-name rear_lidar
+```powershell
+python Tools/visualize_lidar_fisheye_projection.py --camera-name surround_rear --lidar-name rear_lidar
+python Tools/visualize_lidar_fisheye_projection.py --camera-name surround_left --lidar-name front_lidar
+python Tools/visualize_lidar_fisheye_projection.py --camera-name surround_right --lidar-name rear_lidar
 ```
 
 四路模式下 `--lidar-name rear_lidar` 可让所有相机使用后雷达；默认 `auto`
@@ -58,19 +62,26 @@ python3 Tools/visualize_lidar_fisheye_projection.py --camera-name surround_right
 里程计必须与 bbox 使用同一个 ROS 世界原点及方向；重置为相对起点的外部
 里程计不能直接用于这个转换。世界框使用真实 `corners`，不使用俯视图的 XY 框代替。
 
-`dynamicinfo` 当前不包含采样 Header，bbox 只能按**接收时间近似匹配**，
-默认容差和有效期为 0.3 秒，画面会明确标注 `receive-time approximate`。
+`dynamicinfo` 当前不包含采样 Header。图像经渲染、压缩、传输后到达较晚，
+直接按相机接收时间匹配会使 bbox 领先/落后于画面。`--bbox-time-align auto`（默认）
+利用同为小消息且带 Header 的里程计，取近期 `接收时间 - Header` 的中位数，
+把相机 Header 换算成“该时刻 bbox 应到达的本地接收时间”，在前后两帧 bbox
+之间按目标名称线性插值（单帧目标用 `velocity` 外推）。画面显示
+`align=odom lag=+XXms d=+Yms`：lag 为被消除的图像延迟，d 为插值残差。
+里程计退回接收时间模式或时钟映射不可用时，自动退回 `align=receive`；
+`--bbox-time-align odom` 则禁止退回。仍有固定偏差时用 `--bbox-time-offset`
+（秒，正值选更新的 bbox）微调。默认容差和有效期为 0.3 秒。
 无有效位姿、所选时间匹配模式无法匹配、bbox 过期时不画框；空快照清除目标。
 线框不做场景深度遮挡剔除，并非实例分割轮廓。
 
-```bash
+```powershell
 # 自定义 bbox / 世界里程计 topic
-python3 Tools/visualize_lidar_fisheye_projection.py --bbox-key rt/dynamicinfo --bbox-odom-key rt/odom
+python Tools/visualize_lidar_fisheye_projection.py --bbox-key rt/dynamicinfo --bbox-odom-key rt/odom
 # 只看四路图像与点云
-python3 Tools/visualize_lidar_fisheye_projection.py --no-bbox
+python Tools/visualize_lidar_fisheye_projection.py --no-bbox
 ```
 
-可调参数：`--bbox-max-age 0.3`、`--bbox-pose-max-gap 0.1`、
+可调参数：`--bbox-max-age 0.3`、`--bbox-pose-max-gap 0.1`、`--bbox-time-align auto`、`--bbox-time-offset 0`、
 `--bbox-odom-name Odom`。从录制器重新发布原主题时，录制中须包含四路图像、
 所选雷达、bbox 和里程计；缺失里程计时仍显示点云，但不显示世界 bbox。
 

@@ -1,166 +1,105 @@
 <div align="center">
 
-<p><a href="../README.md">English</a> | <strong>简体中文</strong></p>
+[English](../README.md) · **简体中文**
 
 # MATRiX
 
-**基于 Unreal Engine、MuJoCo 的高保真机器人仿真平台**
+**结合 Unreal Engine 渲染与 MuJoCo 物理的高保真机器人仿真平台。**
 
-<img src="../demo_gif/Forest.png" alt="MATRiX 中四足机器人探索高保真森林场景" width="800"/>
+<img src="../demo_gif/Forest.png" alt="MATRiX 中的四足机器人与森林步道" width="800"/>
 
-[核心优势](#核心优势) · [宣传片](#-宣传片) · [快速开始](#-快速开始) · [文档中心](#-文档) · [机器人与场景](Robots_and_Maps_CN.md)
+[快速开始](#快速开始) · [核心优势](#核心优势) · [仿真演示](#仿真演示) · [文档导航](#文档导航)
 
 </div>
 
-MATRiX 是一个面向运行时工作流的机器人仿真平台，将 Unreal Engine 5 渲染与 MuJoCo 动力学整合到同一套流程中。用户可以直接加载 MJCF/XML 机器人、组合经过标定的虚拟传感器、使用内置运控，并通过 Zenoh 传输兼容 ROS 2 的数据；核心仿真器无需安装 ROS 2。
+## 快速开始
 
-> [!IMPORTANT]
-> 当前版本为 **v1.1.2**，提供 Linux x86_64 运行包。正确安装显卡驱动后即可运行，仿真器不限定 Ubuntu 22.04。可选独立运控的系统要求以另行下载版本的说明为准。
+- **[BOS 完整包](http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/MATRiX_v1.5.0_Linux_opensource.tar.gz)**。下载单个压缩包，直接解压。
+- **[GitHub Release 分卷](https://github.com/zsibot/matrix/releases/tag/v1.5.0)**。下载 4 个分卷并合并，再解压。 [合并命令](Release_Download_CN.md#github-release-分卷)
+
+MATRiX 1.5.0 · Linux x86_64 Shipping · 基础包 7.57 GB · 31 张地图按需下载 · [发布说明](Release_Notes_CN.md)
+
+拿到完整压缩包后，在它所在的目录打开 Linux 终端。运行仿真需要可用的 Vulkan 驱动。
+
+```bash
+tar -xzf MATRiX_v1.5.0_Linux_opensource.tar.gz &&
+  cd MATRiX_v1.5.0 && ./UeSim.sh
+```
+
+启动后，在资源中心下载一张地图并进入仿真。默认机器人为 `xgb`，已启用内置运控。需要采集数据时，先应用 `config_default.json` 或其他传感器方案。
+
+[首次启动指南](Getting_Started_CN.md) · [断点续传](Release_Download_CN.md#下载与断点续传) · [可选 SHA-256 校验](Release_Download_CN.md#可选-sha-256-校验)
 
 ## 核心优势
 
-| 从模型到算法 | MATRiX 提供的能力 |
+在一套流程里加载 MJCF/XML 机器人、配置虚拟传感器、接入运动控制，再通过 Zenoh 将兼容 ROS 2 的数据交给感知、定位和导航算法。核心仿真器可独立运行，ROS 2 按需接入。
+
+| 能力 | 用途 |
 |---|---|
-| **更快接入机器人** | 运行时直接加载 MJCF/XML，通过 JSON 配置机器人、初始位姿、传感器、话题和控制模式，无需为每个模型重新构建仿真器。 |
-| **用更真实的传感器测试感知算法** | 支持 RGB、红外、GPU 深度、全景、鱼眼、通用 LiDAR、Mid360、Airy、IMU、GPS 和里程计；仿真链路包含相机内参、Brown-Conrady/Kannala-Brandt 畸变、LiDAR 扫描时序和运动畸变。 |
-| **保证多传感器时间一致性** | 统一时间系统支持稳定 UTC、Unreal 仿真时间、外部 `/clock` 和固定步长；相机与 LiDAR 可加入同一硬件式触发组，共享触发序列与时间戳。 |
-| **从仿真控制平滑过渡到控制器联调** | MuJoCo 在独立 worker 上运行，目标控制频率 500 Hz；内置运控默认开启（`inside_mc=true`），可选外部 `robot_mc` 复用同一模拟硬件 ABI；关节与执行器目标由当前 MuJoCo 模型限位。 |
-| **无需 ROS 依赖也能使用 ROS 兼容数据** | Zenoh 发布兼容 ROS 2 CDR 的压缩图像、`PointCloud2` 等消息；仿真器可独立运行，ROS 2 bridge 按需接入。 |
-| **地图内容与基础包独立扩展** | 启动界面可更新经过校验的远程地图目录、识别已挂载内容并按需下载 DLC；标准 UE 场景、动态角色、Gaussian Splatting 和 Pixel Streaming 2 共用同一运行时。 |
-| **随包提供完整调试工具** | `Tools/` 包含传感器接收、话题监控、LiDAR-相机投影、分类 XY 包围盒、鱼眼投影和录制回放、云台控制、运控 UDP、Spawn 和语音消息测试工具。 |
+| **高保真场景与接触物理** | Unreal Engine 渲染材质、光照与相机画面，MuJoCo 计算机器人动力学、地形接触和碰撞，可在同一场景中验证感知和运动控制。 |
+| **运行时接入机器人** | 直接加载 MJCF/XML，用 JSON 配置初始位姿、传感器、话题和控制模式。切换机器人或实验配置时可复用同一套仿真程序。 |
+| **高频物理仿真与灵活运控** | 独立 MuJoCo 仿真线程默认以 500 Hz 为目标频率。支持的机型可直接使用内置运控，也可通过共享内存模拟硬件接口接入外部控制器。 [运控指南](Motion_Control_CN.md) |
+| **可标定、可同步的感知仿真** | 支持 RGB、语义、红外、GPU 深度、全景和鱼眼相机，以及 LiDAR、IMU、GPS 和里程计。可配置镜头标定与畸变、相机与 LiDAR 的触发时序，以及 LiDAR 扫描时序和运动畸变。 [传感器方案](Sensor_Schemes_CN.md) |
+| **通过 Zenoh 使用兼容 ROS 2 的数据** | 以 CDR 编码发布压缩图像、`PointCloud2` 等消息，支持配置话题并使用统一的仿真时间戳。仿真器可独立运行，ROS 2 桥接按需接入。 [传感器与通信](Sensor_and_Communication_CN.md) |
+| **可扩展场景与远程演示** | 可按需安装城市、室内、自然地形及高斯泼溅场景，也能用 MJCF 定义自己的几何体、碰撞和贴图。通过 Pixel Streaming 2 可在浏览器中查看仿真。 [地图预览](Robots_and_Maps_CN.md#地图预览) · [自定义场景](Map_Startup_CN.md) · [远程查看指南](pixelstreaming_tutorial.md) |
+| **面向开发和回归测试的工具** | 随包工具覆盖话题监控、传感器查看、点云与包围盒投影、数据录制回放，以及云台和运控接口联调。 [Python 工具](Python_Tools_CN.md) |
 
-## 🎥 宣传片
+MATRiX 适用于感知、SLAM、传感器融合、合成数据采集和机器人运动控制开发。可复用的启动配置和 Vulkan 无窗口渲染便于开展控制器回归及多场景重复实验。
 
-<div align="center">
-  <img src="../demo_gif/demo.gif" alt="在 MATRiX 中选择机器人并启动仿真" width="800"/>
-  <p>
-    <strong>MATRiX 2.0 仿真效果宣传片</strong><br/>
-    <sub>机器人选择 · 高保真场景 · 多机器人仿真 · 强化学习训练 · 真实场景重建</sub>
-  </p>
-</div>
+## 仿真演示
 
-## ✨ 核心能力
+<p align="center">
+  <img src="../demo_gif/demo.gif" alt="MATRiX 中选择机器人并在不同场景中运行仿真的演示" width="640"/><br/>
+  <sub>平台演示 · 机器人选择与多场景仿真</sub>
+</p>
 
-- **运行时机器人接入：** 加载 MJCF/XML、自定义模型、绑定视觉/碰撞资源并复用传感器方案，不需要为每个机器人制作独立运行包。
-- **高频物理与控制：** 独立 MuJoCo 仿真 worker、目标 500 Hz 控制/硬件循环、命令超时保护，以及从模型读取的关节和执行器限位。
-- **可标定的感知仿真：** GPU SceneDepth、异步 GPU 回读和编码、透视/鱼眼镜头模型、同步采集，以及 LiDAR 逐点时间与运动畸变。
-- **开放的数据平面：** Zenoh 发布/订阅、兼容 ROS 2 的消息布局、可配置 key expression、统一时间戳和可选局域网状态/事件同步。
-- **灵活的运控架构：** 内置运控默认开启（`inside_mc=true`）；也可通过一个配置开关切换到另行下载的独立运控，并复用原版共享内存硬件接口。
-- **可扩展环境：** 地图目录动态更新、DLC 自动下载与挂载、运行时地图检测、Gaussian Splatting、动态人车和 Pixel Streaming 2。
-- **面向开发者的工作流：** JSON 与图形化传感器配置，以及覆盖数据检查、投影、包围盒、云台和协议联调的 Linux 工具链。
-
-### 适用方向
-
-- 感知、SLAM、传感器融合和合成数据开发；
-- 运动控制、全身控制、强化学习和控制器回归测试；
-- 上实机前的模拟硬件与外部运控联调；
-- 多场景验证、远程演示和浏览器可视化。
-
-## 🎬 仿真效果展示
-
-<div align="center">
 <table>
-<tr>
-<td align="center"><img src="../demo_gif/Town10.gif" alt="四足机器人在 Town10 城市道路运动" width="360"/><br/><sub>Town10 · 城市道路运动</sub></td>
-<td align="center"><img src="../demo_gif/Venice.gif" alt="Venice 场景的 RGB 与传感器视图" width="360"/><br/><sub>Venice · RGB 与传感器可视化</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="../demo_gif/whmap.gif" alt="机器人在明暗变化明显的仓库场景中运动" width="360"/><br/><sub>仓库 · 工业场景与动态光照</sub></td>
-<td align="center"><img src="../demo_gif/Yardmap.gif" alt="四足机器人在庭院台阶附近运动" width="360"/><br/><sub>庭院 · 台阶附近运动</sub></td>
-</tr>
+  <tr>
+    <td align="center">
+      <img src="../demo_gif/Town10.gif" alt="四足机器人沿 Town10 城市街道移动" width="360"/><br/>
+      <sub>Town10 · 城市街道中的机器人运动</sub>
+    </td>
+    <td align="center">
+      <img src="../demo_gif/Venice.gif" alt="Venice 仿真同时展示 RGB、深度与点云视图" width="360"/><br/>
+      <sub>Venice · RGB、深度与点云可视化</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="../demo_gif/whmap.gif" alt="机器人在阳光和阴影交错的仓库中移动" width="360"/><br/>
+      <sub>仓库 · 室内光照与阴影</sub>
+    </td>
+    <td align="center">
+      <img src="../demo_gif/Yardmap.gif" alt="四足机器人在庭院台阶附近移动" width="360"/><br/>
+      <sub>庭院 · 台阶附近的足式运动</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="../demo_gif/rviz2.png" alt="RViz 显示仿真相机画面和三维点云" width="360"/><br/>
+      <sub>RViz · 相机与 LiDAR 数据</sub>
+    </td>
+    <td align="center">
+      <img src="map-startup/example-yard-loaded.jpg" alt="机器人位于带砖墙、混凝土和钢板贴图的自定义场景中" width="360"/><br/>
+      <sub>CustomWorld · 导入带材质与碰撞的 MJCF 场景</sub>
+    </td>
+  </tr>
 </table>
-</div>
 
-## 🚀 快速开始
-
-1. 选择一种方式下载 MATRiX v1.1.2：
-   - [Linux 直链下载](http://39.96.31.125:18080/matrix/v1.1.2/Linux/MATRiX_v1.1.2.tar.gz)：完整 `.tar.gz`，支持断点续传。
-   - [GitHub Release](https://github.com/zsibot/matrix/releases/tag/v1.1.2)：下载**全部** `.part-*` 分卷及 `SHA256SUMS`，每卷低于 2 GB。
-   - [百度网盘](https://pan.baidu.com/s/1dweDOFO5AzRmzY1-gEI53Q)：提取码 `118g`，**请选择最新的 Linux 版本下载**（本文对应 v1.1.2）。
-2. 完整包直接解压；GitHub 分卷需校验后按文件名顺序合并解压：
-
-```bash
-# 直链或网盘完整包
-tar -xzf MATRiX_v1.1.2.tar.gz
-# GitHub 分卷使用下面的命令，目录中只保留本次版本的分卷
-sha256sum -c SHA256SUMS && \
-  cat MATRiX_v1.1.2.tar.gz.part-* | tar -xzf -
-```
-
-3. 启动仿真器：
-
-```bash
-cd MATRiX_v1.1.2
-./UeSim.sh
-```
-
-本 Git 仓库维护文档、Python 工具和发布脚本；UeSim 可执行程序、Engine 和模型通过下载包交付。克隆仓库不会安装仿真器。详细步骤见[下载与校验](Release_Download_CN.md)。
-
-XXG 在开源模式中隐藏。默认机器人为 `xgb`，`inside_mc=true`、`sensor_sync_mode=true`。初始 `robot.sensors` 为空，不会自动发布传感器数据；`sensor_sync_mode=true`。请在传感器设置中加载并应用 `config_default.json`（IMU、Odom、GPS、RGB、Depth、Airy）或其他方案，再进入仿真并创建机器人。 见[传感器方案](Sensor_Schemes_CN.md)。
-
-默认内置运控无需单独启动控制器。可选独立 `robot_mc` 仍需[另行下载](https://github.com/GENISOM-AI/MATRiX_Robot_MC/releases)，按[运动控制指南](Motion_Control_CN.md)配置。
-
-地图界面先点击 **UPDATE LIST**，再点击目标地图的 **DOWNLOAD**。手动安装可从[地图 DLC 百度网盘](https://pan.baidu.com/s/1I87hQ9C8XzIGXgbyWk3i9A?pwd=6sth#list/path=%2F)下载（提取码 `6sth`），**选择与运行包版本兼容的最新 DLC**，见[地图与 DLC](Map_DLC_CN.md)。
-
-可选 Python 工具使用 Python 3.10+，从解压后的运行包根目录执行：
-
-```bash
-python3 -m venv .venv
-. .venv/bin/activate
-python3 -m pip install -r Tools/requirements.txt
-python3 Tools/zenoh_sensor_receiver.py --key 'rt/**'
-```
-
-更多说明见[快速开始](Getting_Started_CN.md)和[工具清单](../Tools/README.md)。
-
-## 📚 文档
+## 文档导航
 
 | 主题 | 文档 |
 |---|---|
-| 安装与启动 | [中文](Getting_Started_CN.md) · [English](Getting_Started.md) |
-| Release 下载与校验 | [中文](Release_Download_CN.md) · [English](Release_Download.md) |
-| 机器人与场景 | [中文](Robots_and_Maps_CN.md) · [English](Robots_and_Maps.md) |
-| 地图与 DLC | [中文](Map_DLC_CN.md) · [English](Map_DLC.md) |
-| 传感器与 Zenoh | [传感器与通信](Sensor_and_Communication_CN.md) |
-| 传感器配置 | [传感器配置详解](Sensor_Config_Tutorial.md) |
-| 数据工具 | [Python 工具](Python_Tools_CN.md) |
-| LiDAR 到相机投影 | [中文](Lidar_Camera_Projection_CN.md) · [English](Lidar_Camera_Projection.md) |
-| 运动控制 | [中文](Motion_Control_CN.md) · [English](Motion_Control.md) |
-| 遥控器与控制 | [中文](Controller_Guide_CN.md) · [English](Controller_Guide.md) |
-| 手动配置 | [高级配置](Advanced_Configuration_CN.md) |
-| 架构与维护 | [维护者指南（英文）](MAINTAINER_GUIDE.md) |
-| 故障排查 | [常见问题](FAQ_CN.md) |
-| Docker | [Docker 支持状态](Docker_Tutorial.md) |
-| Pixel Streaming | [浏览器远程查看指南](pixelstreaming_tutorial.md) |
-| 传感器方案与 GPU 雷达 | [中文](Sensor_Schemes_CN.md) · [English](Sensor_Schemes.md) |
-| 鱼眼投影与录制回放 | [鱼眼投影](Lidar_Fisheye_Projection_CN.md) · [录制回放](Zenoh_Recording_CN.md) |
-| 版本变化 | [v1.1.2 发布说明](Release_Notes_CN.md) |
-| 英文项目首页 | [English](../README.md) |
+| 下载和升级 | [BOS 下载与校验](Release_Download_CN.md) · [1.5.0 发布说明](Release_Notes_CN.md) |
+| 配置和启动 | [上手指南](Getting_Started_CN.md) · [高级配置](Advanced_Configuration_CN.md) |
+| 机器人和地图 | [机器人与地图](Robots_and_Maps_CN.md) · [DLC 安装](Map_DLC_CN.md) · [命令行选图与自定义场景](Map_Startup_CN.md) |
+| 仿真数据 | [传感器方案](Sensor_Schemes_CN.md) · [传感器与 Zenoh](Sensor_and_Communication_CN.md) · [LiDAR 相机投影](Lidar_Camera_Projection_CN.md) |
+| 运控和工具 | [运动控制](Motion_Control_CN.md) · [Python 工具](Python_Tools_CN.md) · [常见问题](FAQ_CN.md) |
 
-## 💬 社区
+GitHub 仓库维护公开文档、示例和配套工具。Linux 仿真程序、Engine 和机器人模型由 BOS 基础包交付。
 
-**添加 GENISOM AI 微信助手，参与 MATRiX 仿真讨论并获取支持：**
+## 社区
 
-<div align="center">
-  <img src="../demo_gif/wechat.png" alt="GENISOM AI 微信助手二维码" style="height: 320px; width: auto; margin: 0 12px;"/>
-  <p><em>扫码添加“新奇机器人”，备注 MATRiX 即可加入仿真社区。</em></p>
-</div>
+<img src="../demo_gif/wechat.png" alt="GENISOM AI 微信助手二维码" width="180"/>
 
-## 🤝 参与贡献
-
-欢迎提交问题报告、文档改进和运行工具修改。开始前请阅读[贡献指南](../CONTRIBUTING.md)，修改启动或发布脚本前请查看[架构与维护说明](MAINTAINER_GUIDE.md)。安全问题请按照[安全策略](../SECURITY.md)私下报告，不要提交公开 Issue。
-
-## 🙏 致谢
-
-本项目基于以下优秀的开源项目构建：
-
-- [MuJoCo-Unreal-Engine-Plugin](https://github.com/oneclicklabs/MuJoCo-Unreal-Engine-Plugin)
-- [MuJoCo](https://github.com/google-deepmind/mujoco)
-- [Unreal Engine](https://github.com/EpicGames/UnrealEngine)
-- [CARLA](https://carla.org/)
-
-语义相机与 RGB 配对、类别 ID 和显示方法见[Semantic camera / 语义相机](Semantic_Camera_CN.md)。
-
-镜像独立同步；若尚无本版本，请使用 GitHub Release，并在百度网盘选择最新版本。
-
-本开源运行包不包含 `UeSim/Content/model/xxg` 模型目录。
+扫码添加 XinQi Robo，备注 MATRiX 获取仿真使用支持。贡献与问题反馈见 [CONTRIBUTING.md](../CONTRIBUTING.md) 和 [SECURITY.md](../SECURITY.md)。

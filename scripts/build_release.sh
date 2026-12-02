@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Build local Release assets. This script never uploads or publishes anything.
+# Reproduce the legacy split-archive release layout.
 set -euo pipefail
 if [[ ${1:-} == --help || $# != 2 ]]; then
     printf 'Usage: %s RUNTIME_DIRECTORY OUTPUT_DIRECTORY\n' "$0"
-    printf 'Creates a full tar.gz under full/, split assets under github/, and SHA-256 manifests.\n'
+    printf 'Legacy release packager. Creates a full tar.gz, split archive parts and SHA-256 manifests.\n'
     printf 'PART_BYTES defaults to 1900000000; values must be below 2000000000. GZIP_LEVEL defaults to 6 (1..9).\n'
     [[ ${1:-} == --help ]] && exit 0
     exit 2
@@ -94,5 +94,5 @@ PY
 mv -T --no-clobber -- "$work" "$output"
 [[ ! -d $work ]] || { printf 'Destination appeared while building; refusing overwrite.\n' >&2; exit 1; }
 trap - EXIT
-printf 'Ready: %s/github (upload these files as Release assets)\n' "$output"
+printf 'Legacy split archive output: %s/github\n' "$output"
 printf 'Full archive: %s/full/%s\n' "$output" "$archive"

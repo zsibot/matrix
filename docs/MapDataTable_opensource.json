@@ -1,0 +1,190 @@
+{
+  "rows": [
+    {
+      "map": "CustomWorld",
+      "mapbag": "CustomWorldBundle",
+      "map_package": "/Game/Maps/CustomWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "Custom2World",
+      "mapbag": "Custom2WorldBundle",
+      "map_package": "/Game/Maps/Custom2World",
+      "is_open_source": true
+    },
+    {
+      "map": "SceneWorld",
+      "mapbag": "SceneWorldBundle",
+      "map_package": "/Game/Maps/SceneWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "Town10World",
+      "mapbag": "Town10WorldBundle",
+      "map_package": "/Game/Maps/Town10World",
+      "is_open_source": true
+    },
+    {
+      "map": "YardWorld",
+      "mapbag": "YardWorldBundle",
+      "map_package": "/Game/Maps/YardWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "CrowdWorld",
+      "mapbag": "CrowdWorldBundle",
+      "map_package": "/Game/Maps/CrowdWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "VeniceWorld",
+      "mapbag": "VeniceWorldBundle",
+      "map_package": "/Game/Maps/VeniceWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "HouseWorld",
+      "mapbag": "HouseWorldBundle",
+      "map_package": "/Game/Maps/HouseWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "RunningWorld",
+      "mapbag": "RunningWorldBundle",
+      "map_package": "/Game/Maps/RunningWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "Town10Zombie",
+      "mapbag": "Town10ZombieBundle",
+      "map_package": "/Game/Maps/Town10Zombie",
+      "is_open_source": true
+    },
+    {
+      "map": "IROSFlatWorld",
+      "mapbag": "IROSFlatWorldBundle",
+      "map_package": "/Game/Maps/IROSFlatWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "IROSSlopedWorld",
+      "mapbag": "IROSSlopedWorldBundle",
+      "map_package": "/Game/Maps/IROSSlopedWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "IROSFlatWorld2025",
+      "mapbag": "IROSFlatWorld2025Bundle",
+      "map_package": "/Game/Maps/IROSFlatWorld2025",
+      "is_open_source": true
+    },
+    {
+      "map": "IROSSloppedWorld2025",
+      "mapbag": "IROSSloppedWorld2025Bundle",
+      "map_package": "/Game/Maps/IROSSloppedWorld2025",
+      "is_open_source": true
+    },
+    {
+      "map": "OfficeWorld",
+      "mapbag": "OfficeWorldBundle",
+      "map_package": "/Game/Maps/OfficeWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "MoonWorld",
+      "mapbag": "MoonWorldBundle",
+      "map_package": "/Game/Maps/MoonWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "CaliWorld",
+      "mapbag": "CaliWorldBundle",
+      "map_package": "/Game/Maps/CaliWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "ApartmentWorld",
+      "mapbag": "ApartmentWorldBundle",
+      "map_package": "/Game/Maps/ApartmentWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "MeetRoomWorld",
+      "mapbag": "MeetRoomWorldBundle",
+      "map_package": "/Game/Maps/MeetRoomWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "ForestWorld",
+      "mapbag": "ForestWorldBundle",
+      "map_package": "/Game/Maps/ForestWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "MarsWorld",
+      "mapbag": "MarsWorldBundle",
+      "map_package": "/Game/Maps/MarsWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "3DGSWorld",
+      "mapbag": "3DGSWorldBundle",
+      "map_package": "/Game/Maps/3DGSWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "House2World",
+      "mapbag": "House2WorldBundle",
+      "map_package": "/Game/Maps/House2World",
+      "is_open_source": true
+    },
+    {
+      "map": "BatuluWorld",
+      "mapbag": "BatuluWorldBundle",
+      "map_package": "/Game/Maps/BatuluWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "BloodWorld",
+      "mapbag": "BloodWorldBundle",
+      "map_package": "/Game/Maps/BloodWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "DungeonWorld",
+      "mapbag": "DungeonWorldBundle",
+      "map_package": "/Game/Maps/DungeonWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "House3World",
+      "mapbag": "House3WorldBundle",
+      "map_package": "/Game/Maps/House3World",
+      "is_open_source": true
+    },
+    {
+      "map": "House4World",
+      "mapbag": "House4WorldBundle",
+      "map_package": "/Game/Maps/House4World",
+      "is_open_source": true
+    },
+    {
+      "map": "House5World",
+      "mapbag": "House5WorldBundle",
+      "map_package": "/Game/Maps/House5World",
+      "is_open_source": true
+    },
+    {
+      "map": "DataCenterWorld",
+      "mapbag": "DataCenterWorldBundle",
+      "map_package": "/Game/Maps/DataCenterWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "CityWorld",
+      "mapbag": "CityWorldBundle",
+      "map_package": "/Game/Maps/CityWorld",
+      "is_open_source": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": "1.5.0",
+  "distribution": "bos",
+  "platform": "Linux x86_64",
+  "archive": "MATRiX_v1.5.0_Linux_opensource.tar.gz",
+  "archive_size_bytes": 7568456645,
+  "archive_sha256": "082d040d7dfa2548a8a06b6cd90c76f77fe4e09863b898c4ea418cfeedbf9e4b",
+  "archive_url": "http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/MATRiX_v1.5.0_Linux_opensource.tar.gz",
+  "archive_checksum_url": "http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/MATRiX_v1.5.0_Linux_opensource.tar.gz.sha256",
+  "release_manifest_url": "http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/release.json",
+  "map_index_url": "http://39.96.31.125:18080/bos/matrix/v2/opensource/Linux/index.json",
+  "map_count": 31,
+  "runtime_build": {
+    "version": "1.5.0",
+    "edition": "opensource",
+    "platform": "Linux x86_64",
+    "configuration": "Shipping",
+    "packaged_at": "2026-12-02T08:45:01.179609+00:00",
+    "runtime_sha256": "aab84b32c3e1b391e2aea71defbc15acbaf389903a7abced5d63367d68a86399",
+    "config_sha256": "e722893b20f2afdcd20b1f6d42aa6a5d9edf3ab022c36810ee9896043f544ed1",
+    "default_model": "xgb",
+    "inside_mc": true,
+    "sensor_sync_mode": true,
+    "default_sensor_types": [],
+    "map_count": 31
+  }
+}

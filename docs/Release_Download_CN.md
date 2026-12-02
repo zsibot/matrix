@@ -1,60 +1,48 @@
-# 下载 MATRiX v1.1.2
+# 下载 MATRiX 1.5.0 Linux 开源版
 
-[中文主页](README_CN.md) | [English](Release_Download.md)
+[中文主页](README_CN.md) · [English](Release_Download.md)
 
-## 下载方式
+基础包为 Linux x86_64 Shipping（7.57 GB），使用 Unreal Engine 5.8.2 和 MuJoCo 4.0.1，在 Ubuntu 22.04.5 x86_64 上通过 Vulkan 验收。BOS 和 GitHub Release 提供同一个基础包，使用同一份 SHA-256。31 张地图 DLC 通过 BOS 独立分发。 [地图与 DLC](Map_DLC_CN.md) · [发布说明](Release_Notes_CN.md)
 
-- [Linux 直链下载](http://39.96.31.125:18080/matrix/v1.1.2/Linux/MATRiX_v1.1.2.tar.gz)：完整压缩包，支持断点续传。
-- [GitHub Release v1.1.2](https://github.com/zsibot/matrix/releases/tag/v1.1.2)：下载全部 `.part-*`、`SHA256SUMS` 和 `EXTRACT.md`。分卷每个最多 1,900,000,000 字节，严格小于 2 GB。
-- [百度网盘 Linux 运行包](https://pan.baidu.com/s/1dweDOFO5AzRmzY1-gEI53Q)：提取码 `118g`。**请选择最新版本下载**；本文和校验清单对应 v1.1.2，不要混用其他版本的分卷。
+## 下载与断点续传
 
-## 直链或网盘完整包
+**BOS 完整包**。浏览器可以直接下载完整的 `.tar.gz`。用命令行下载时，重新运行同一条命令即可续传。
 
-```bash
-curl -fL -C - -o MATRiX_v1.1.2.tar.gz \
-  'http://39.96.31.125:18080/matrix/v1.1.2/Linux/MATRiX_v1.1.2.tar.gz'
-tar -xzf MATRiX_v1.1.2.tar.gz
-cd MATRiX_v1.1.2
-./UeSim.sh
-```
-
-网盘下载完整包后从 `tar` 命令开始执行。直链提供完整压缩包，支持断点续传；服务器或网盘副本的校验值以其配套清单为准，未假定它们与本地新生成的 GitHub 压缩包逐字节相同。
-
-## GitHub 分卷校验与解压
-
-把本版本全部分卷和 `SHA256SUMS` 放入单独目录，保持原名。不要单独解压某一卷。
+[下载 BOS 基础包](http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/MATRiX_v1.5.0_Linux_opensource.tar.gz)
 
 ```bash
-sha256sum -c SHA256SUMS && \
-  cat MATRiX_v1.1.2.tar.gz.part-* | tar -xzf -
-cd MATRiX_v1.1.2
-./UeSim.sh
+curl -fL -C - -o MATRiX_v1.5.0_Linux_opensource.tar.gz \
+  http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/MATRiX_v1.5.0_Linux_opensource.tar.gz
 ```
 
-如需先恢复完整包，另下载 `SHA256SUMS-full`：
+## GitHub Release 分卷
+
+打开 [GitHub Release v1.5.0](https://github.com/zsibot/matrix/releases/tag/v1.5.0)，将 `.part-001` 到 `.part-004` 下载到同一目录。从该目录运行下面的命令，按顺序合并为一个完整压缩包。
 
 ```bash
-sha256sum -c SHA256SUMS && \
-  cat MATRiX_v1.1.2.tar.gz.part-* > MATRiX_v1.1.2.tar.gz
-sha256sum -c SHA256SUMS-full && tar -xzf MATRiX_v1.1.2.tar.gz
+archive=MATRiX_v1.5.0_Linux_opensource.tar.gz
+cat "$archive".part-{001..004} > "$archive"
 ```
 
-`SHA256SUMS` 校验分卷，`SHA256SUMS-full` 校验重建后的完整包。校验失败时重新下载对应文件，不要继续解压。
+## 解压和启动
 
+在完整压缩包所在目录执行：
 
-本次对应 2026-09-23 10:24（北京时间）重打包，使用 v1.1.2 文件名。不要混用先前同版本的分卷；全部分卷和校验文件必须来自同一次发布。`RELEASE_BUILD.json` 记录二进制与默认配置身份。
+```bash
+tar -xzf MATRiX_v1.5.0_Linux_opensource.tar.gz &&
+  cd MATRiX_v1.5.0 && ./UeSim.sh
+```
 
+## 可选 SHA-256 校验
 
-镜像独立同步，未同步本版本时请使用 GitHub Release。文件大小和 SHA-256 以 Release 附件 `release-manifest.json`、`SHA256SUMS` 为准。
+GitHub 分卷可在合并前通过 Release 中的 `SHA256SUMS` 逐个检查。将它和 4 个分卷放在同一目录，执行 `sha256sum -c SHA256SUMS`。
 
-## 本次 GitHub Release 文件清单
+还可校验直接下载或合并后的完整包。将 [SHA-256 文件](http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/MATRiX_v1.5.0_Linux_opensource.tar.gz.sha256) 放在压缩包旁边，在同一目录执行：
 
-| File | Bytes | SHA-256 |
-|---|---:|---|
-| `MATRiX_v1.1.2.tar.gz.part-001` | 1,900,000,000 | `b23f641a5ba82eacaa80cc210e632cb8157b9db29ea14d9f6766e3b5701c5eb8` |
-| `MATRiX_v1.1.2.tar.gz.part-002` | 1,900,000,000 | `7fdcdda8b7af7454330273d40ca90239ea081d107ebf684f96eb50d6904e3a98` |
-| `MATRiX_v1.1.2.tar.gz.part-003` | 1,191,256,614 | `08aa1e2618b4b33d1db6cf1983f6e8b8bf4fd090b14f63247d076ec59a59a349` |
+```bash
+sha256sum -c MATRiX_v1.5.0_Linux_opensource.tar.gz.sha256
+```
 
-Complete archive: 4,991,256,614 bytes; SHA-256: `baaeaf01817e90baf20e3fd6f74ae2fe885ef69f7d862fa36f50222f69cfea81`.
+完整包的 SHA-256 为 `082d040d7dfa2548a8a06b6cd90c76f77fe4e09863b898c4ea418cfeedbf9e4b`。
 
-[Release JSON](releases/v1.1.2.json) · [Build identity](releases/v1.1.2-build.json)
+升级时保留旧运行目录，按需迁移机器人、传感器和网络字段，并另行安装匹配的地图。 [快速上手](Getting_Started_CN.md) · [DLC 下载与离线安装](Map_DLC_CN.md) · [BOS 发布清单](http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/release.json) · [版本元数据](releases/v1.5.0.json)

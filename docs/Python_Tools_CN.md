@@ -1,10 +1,10 @@
-# MATRiX v1.1.2 Python 工具
+# MATRiX 1.5.0 Python 工具
 
 [返回中文主页](README_CN.md) | [快速开始](Getting_Started_CN.md)
 
-v1.1.2 Linux 运行包在根目录提供 `Tools/`。以下脚本与本次 Release 中的版本一致；完整参数始终以 `python3 Tools/<脚本>.py --help` 为准。
+1.5.0 Linux 运行包在根目录提供 `Tools/`。以下脚本与本次 Release 中的版本一致；完整参数始终以 `python3 Tools/<脚本>.py --help` 为准。
 
-工具源码也在本仓库的 [Tools](../Tools/README.md) 中维护。运行时把完整 `Tools/` 目录保留在解压的可执行包中，不能仅克隆此仓库就启动仿真。Python 3.10+，可用虚拟环境安装 `Tools/requirements.txt`；Tkinter 需系统提供。
+以下命令从解压后的 BOS 基础包运行，并使用配套的 `Tools/` 目录。 [BOS 下载与校验](Release_Download_CN.md) · [工具索引](../Tools/README.md)Python 3.10+，可用虚拟环境安装 `Tools/requirements.txt`；Tkinter 需系统提供。
 
 初始 `robot.sensors` 为空，不会自动发布传感器数据；`sensor_sync_mode=true`。请在传感器设置中加载并应用 `config_default.json`（IMU、Odom、GPS、RGB、Depth、Airy）或其他方案，再进入仿真并创建机器人。
 
@@ -18,10 +18,10 @@ v1.1.2 Linux 运行包在根目录提供 `Tools/`。以下脚本与本次 Releas
 | `visualize_lidar_fisheye_projection.py` | 四路鱼眼点云与世界包围盒叠加 | `eclipse-zenoh`、`numpy`、`opencv-python` 及辅助模块 |
 | `zenoh_bbox_lidar_recorder.py` | 原始消息录制、离线预览、回放 | `eclipse-zenoh`、Tkinter、Pillow 及辅助模块 |
 | `visualize_zenoh_bbox.py` | 显示分类 XY 包围盒、速度和目标详情 | `eclipse-zenoh`、`matplotlib` |
-| `visualize_zenoh_bbox_2d.py` | 显示固定范围的 2D 俯视包围盒 | `eclipse-zenoh`、`matplotlib` |
-| `matrix_mc_udp_test.py` | 内置运控起身、行走、转向和动作测试 | Python 标准库 |
+| `send_gamepad_udp.py` | 内置运控起身、行走、转向和动作测试 | Python 标准库 |
 | `gimbal_udp_client.py` | 云台 UDP/JSON 命令行客户端 | Python 标准库 |
 | `gimbal_udp_ui.py` | 云台四方向图形测试工具 | Python 标准库、Tkinter |
+| `install_local_dlc.py` | 验证并离线安装 BOS 地图 DLC | Python 标准库 |
 | `send_spawn_udp.py` | 发送场景对象生成 UDP JSON | Python 标准库 |
 | `send_udp_voice.py` | 发送 JSON 或 MP3 UDP 数据 | Python 标准库 |
 
@@ -78,18 +78,17 @@ python3 Tools/visualize_lidar_camera_projection.py
 
 ```bash
 python3 Tools/visualize_zenoh_bbox.py --key rt/dynamicinfo
-python3 Tools/visualize_zenoh_bbox_2d.py --key rt/dynamicinfo
 ```
 
-2D 工具默认显示 X `-250…150 m`、Y `-50…50 m` 的 ROS FLU 世界坐标。详细消息格式见 [Zenoh 2D 包围盒工具](Zenoh_BBox2D_CN.md)。
+显示范围和主题以脚本的 `--help` 为准。操作说明见 [Zenoh 2D 包围盒工具](Zenoh_BBox2D_CN.md)。
 
 ## 内置运控 UDP 测试
 
 ```bash
-python3 Tools/matrix_mc_udp_test.py stand
-python3 Tools/matrix_mc_udp_test.py walk --stand-first --forward 0.25 --duration 3
-python3 Tools/matrix_mc_udp_test.py rotate --yaw 0.25 --duration 2
-python3 Tools/matrix_mc_udp_test.py passive
+python3 Tools/send_gamepad_udp.py stand
+python3 Tools/send_gamepad_udp.py walk --stand-first --forward 0.25 --duration 3
+python3 Tools/send_gamepad_udp.py walk --yaw 0.25 --duration 2
+python3 Tools/send_gamepad_udp.py passive
 ```
 
 远程控制增加 `--host <仿真器IP>`。默认 UDP 端口为 7447，速度输入超过 0.5 秒未刷新会失效。

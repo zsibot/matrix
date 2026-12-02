@@ -1,6 +1,6 @@
-# Semantic camera — v1.1.2 rebuild
+# Semantic camera in MATRiX 1.5.0
 
-This guide targets the Linux runtime rebuilt on 2026-09-23 at 10:24 China Standard Time. Semantic capture is optional; the initial sensor dictionary is empty. Load and apply a scheme before capturing.
+The initial sensor dictionary in MATRiX 1.5.0 Linux is empty. Load and apply a sensor scheme to enable semantic capture.
 
 ## Enable and receive
 

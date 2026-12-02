@@ -11,11 +11,49 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 
 
+def check_bos_manifest(path, manifest):
+    version = path.stem.removeprefix('v')
+    if manifest['version'] != version or manifest['platform'] != 'Linux x86_64':
+        raise ValueError('BOS release version or platform differs from the manifest name')
+    archive = f'MATRiX_v{version}_Linux_opensource.tar.gz'
+    if manifest['archive'] != archive or manifest['archive_size_bytes'] <= 0:
+        raise ValueError('invalid BOS Base filename or size')
+    if not re.fullmatch(r'[a-f0-9]{64}', manifest['archive_sha256']):
+        raise ValueError('invalid BOS Base SHA-256')
+
+    archive_url = urlsplit(manifest['archive_url'])
+    prefix = archive_url.path.removesuffix(f'/{version}/Linux/{archive}')
+    if (archive_url.scheme not in ('http', 'https') or not archive_url.netloc
+            or prefix == archive_url.path or archive_url.query or archive_url.fragment):
+        raise ValueError('invalid BOS Base URL')
+    for key, relative in (
+        ('archive_checksum_url', f'{version}/Linux/{archive}.sha256'),
+        ('release_manifest_url', f'{version}/Linux/release.json'),
+        ('map_index_url', 'v2/opensource/Linux/index.json'),
+    ):
+        url = urlsplit(manifest[key])
+        if url != archive_url._replace(path=f'{prefix}/{relative}'):
+            raise ValueError(f'inconsistent BOS URL for {key}')
+
+    build = manifest['runtime_build']
+    if (build['version'], build['platform'], build['edition'], build['configuration']) != (
+        version, manifest['platform'], 'opensource', 'Shipping'
+    ):
+        raise ValueError('BOS release and runtime build differ')
+    for key in ('runtime_sha256', 'config_sha256'):
+        if not re.fullmatch(r'[a-f0-9]{64}', build[key]):
+            raise ValueError(f'invalid runtime build SHA-256 for {key}')
+    if manifest['map_count'] <= 0 or manifest['map_count'] != build['map_count']:
+        raise ValueError('BOS map count differs from runtime build metadata')
+
+
 def main():
     errors = []
     version = (ROOT / 'VERSION').read_text().strip()
     if not re.fullmatch(r'\d+\.\d+\.\d+', version):
         errors.append('VERSION must contain a semantic release number')
+    if not (ROOT / 'docs/releases' / f'v{version}.json').is_file():
+        errors.append(f'Missing release metadata for VERSION {version}')
     files = list((ROOT / 'examples').glob('*.md')) + list(ROOT.glob('*.md')) + list((ROOT / 'docs').rglob('*.md')) + list((ROOT / 'Tools').glob('*.md'))
     for path in files:
         text = path.read_text(encoding='utf-8')
@@ -61,6 +99,16 @@ def main():
                     if not re.fullmatch(r'[a-f0-9]{64}', manifest[key]):
                         raise ValueError('invalid runtime/config SHA-256')
                 continue
+            if manifest.get('distribution') == 'bos':
+                check_bos_manifest(path, manifest)
+                if path.stem == f'v{version}':
+                    catalogue = json.loads((ROOT / 'docs/MapDataTable_opensource.json').read_text(encoding='utf-8'))
+                    rows = catalogue['rows']
+                    if (len(rows) != manifest['map_count']
+                            or len({row['map'] for row in rows}) != len(rows)
+                            or any(not row['is_open_source'] for row in rows)):
+                        raise ValueError('current BOS map table differs from release metadata')
+                continue
             parts = manifest['parts']
             if not parts or sum(p['size_bytes'] for p in parts) != manifest['archive_size_bytes']:
                 raise ValueError('part sizes do not add up to the archive size')
@@ -71,7 +119,7 @@ def main():
                     raise ValueError('part exceeds the release size limit')
                 if not re.fullmatch(r'[a-f0-9]{64}', part['sha256']):
                     raise ValueError('invalid SHA-256')
-        except (ValueError, KeyError, TypeError) as error:
+        except (ValueError, KeyError, TypeError, OSError) as error:
             errors.append(f'{path.relative_to(ROOT)}: {error}')
     if errors:
         print('\n'.join(errors), file=sys.stderr)

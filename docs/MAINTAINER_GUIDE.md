@@ -2,7 +2,7 @@
 
 [README](../README.md) | [Contributing](../CONTRIBUTING.md)
 
-This guide describes the v1.1.2 Linux release boundary, checked against the 2026-09-23 10:24 CST runtime and its bundled configuration. Development source changes after packaging are not automatically part of this binary. The public repository maintains documentation, Tools, and release scripts; the Unreal source project and executable runtime are separate.
+This guide covers the public 1.5.0 Linux Shipping release. The published artifact is identified by the BOS manifest and the SHA-256 recorded in the [release metadata](releases/v1.5.0.json). The public repository maintains documentation, examples and companion tools. The Unreal project and the executable runtime are managed separately.
 
 ## Runtime architecture
 
@@ -21,12 +21,12 @@ Other enabled plugins, including task, procedural world, and Gaussian-splatting 
 
 ## Startup flow
 
-1. Unreal starts in `/Game/Maps/MainWorld.MainWorld` unless another map is selected.
-2. The launcher/game layer loads `Content/model/config/config.json`.
+1. Startup opens setup in `/Game/Maps/MainWorld.MainWorld`. To skip setup, use a launch profile with `startup.auto_start` and the installed map and bundle.
+2. The launcher loads `Content/model/config/config.json` or the file selected by `-UeSimConfig`.
 3. The selected MJCF is loaded and converted into the Unreal representation.
 4. Sensors are created from the dynamic `robot.sensors` object.
 5. The MuJoCo worker advances physics; transport and sensors publish from their own scheduling paths.
-6. The map UI loads `Content/model/MapDataTable.json`; the base release starts with an empty catalog and can download a validated replacement.
+6. Resource Center reads the public BOS index. The offline installer verifies packages against the Base and copies the bundled map catalogue to the saved-data directory.
 7. Installed DLCs are discovered from `Saved/DLCs` and `Content/DLCs`; the UI can download, mount, and open a selected catalog entry.
 8. Motion control starts only for the selected and configured control mode.
 
@@ -90,11 +90,11 @@ Sensor payloads use ROS 2-compatible CDR encodings over Zenoh. Keep `frame_id` /
 
 ## Motion-control contract
 
-Public documentation lists `xgb`, `xg2`, `xgw`, `xgw2`, `zgws`, `zgwt`, and `zgwsarm`. UI/protocol aliases include `xg` for `xgb` and `zgws_arm` for `zgwsarm`.
+Public controllers include `xgb`, `xg2`, `xgw`, `xgw2`, `zgws`, `zgwt`, `zgwsarm` and `go2`. UI/protocol aliases include `xg` for `xgb` and `zgws_arm` for `zgwsarm`.
 
-- All eight documented models have a built-in motion core; available actions must be queried per model.
+- Available actions are specific to the active robot and can be checked in its action menu.
 - Only `xgb` registers Jump and FrontJump.
-- The embedded loop targets 500 Hz; inference rate depends on the model (the integrated XXG history policy runs at 50 Hz).
+- The embedded loop targets 500 Hz. Inference rate depends on the model.
 - MuJoCo simulated hardware implements the original controller shared-memory ABI.
 - Built-in motion control connects to that ABI when `inside_mc=true`; an external controller uses it when `inside_mc=false`.
 - The shared-memory path is process-global and should be limited to one matching controller per robot runtime.
@@ -102,19 +102,7 @@ Public documentation lists `xgb`, `xg2`, `xgw`, `xgw2`, `zgws`, `zgwt`, and `zgw
 
 ## DLC and map releases
 
-The public base package intentionally ships an empty `Content/model/MapDataTable.json`. The map UI updates that catalog, downloads a selected DLC, and refreshes installed-map state. DLC code recursively scans both supported directories and can mount packages at startup or at runtime.
-
-Before publishing a Linux release:
-
-1. compare the intended release manifest with the Linux packaging output;
-2. start without DLCs and verify the empty catalog state;
-3. update `MapDataTable.json` through the UI;
-4. automatically download and mount a catalog DLC;
-5. manually install a `.pak` under `UeSim/Saved/DLCs` and restart;
-6. enumerate and open every expected map by name;
-7. confirm the release documentation lists only downloadable assets.
-
-Do not publish stable numeric map IDs unless a versioned runtime API explicitly defines them.
+The 1.5.0 BOS release separates the Base from 31 map packages. Test the index, resource-center installation, the bundled offline installer, map loading and command-line startup. The [map guide](Map_DLC.md) documents the public package names and verifies the packaged Base and DLC share a fingerprint.
 
 ## Platform and release checks
 
@@ -137,21 +125,11 @@ Also verify that documentation-only repositories do not advertise runtime tools,
 
 Never commit router credentials, service tokens, private endpoints, licensed engine content, proprietary model weights, or user-specific absolute paths. Security reports follow [SECURITY.md](../SECURITY.md), not public issues.
 
-## Build GitHub Release assets locally
+## Verify the BOS release
 
-```bash
-bash scripts/build_release.sh /path/to/MATRiX_v1.1.2 releases/v1.1.2
-python3 scripts/ci/check_repo.py
-```
+1. Read the BOS release manifest and confirm the archive name, byte size and SHA-256 against its companion checksum.
+2. Check publicly accessible byte ranges, the map index and the downloadable DLC file sizes.
+3. Keep `VERSION`, the [release metadata](releases/v1.5.0.json), both readmes, and the download and upgrade guides in sync.
+4. Run `python3 scripts/ci/check_repo.py` to check local links, Bash and Python syntax, and release metadata.
 
-The packager requires GNU tar/coreutils, gzip and Python 3.10+. Set `GZIP_LEVEL=1` for faster compression or keep the default `6` for smaller output. It keeps runtime, engine, models and debug files; it excludes local logs, Saved configuration, crash/profiling output, Python caches and virtual environments. `UeSim/Saved/DLCs` is retained. The runtime source directory is not modified. Output must be outside the runtime and must not already exist.
-
-- `full/`: complete archive and its checksum, for separately managed mirrors.
-- `github/`: parts (at most 1,900,000,000 bytes each), part/full checksums, JSON manifest and extraction instructions. Upload these files as Release assets; do not upload the full archive as a single GitHub asset.
-- `archive-files.txt`: archive listing for local inspection.
-
-Compression, archive readability, every part size and hash, and the reassembled hash are checked before the output directory becomes final. These are packaging checks, not GPU/runtime acceptance tests. Mirror archives may be repacked separately; do not reuse the GitHub archive hash for an unverified mirror copy.
-
-`scripts/runtime/UeSim.sh` maintains the portable launcher used at the executable package root. The release script does not publish, push, create a tag or replace remote downloads. Store generated metadata under `docs/releases/`; generated large assets under `releases/` are ignored by Git.
-
-The 2026-09-23 10:24 CST rebuild is identified by `RELEASE_BUILD.json` inside the runtime. The packager carries this identity into its JSON manifest. Rebuilds retaining the version number require replacement of every part/checksum together.
+`scripts/build_release.sh` reproduces the historical split-package workflow. The current BOS Base comes from the tested Linux Shipping build. Generated runtime archives remain local to the release workspace.

@@ -23,7 +23,7 @@ Content/model/config/sensors/
 └── config_zg.json
 ~~~
 
-The v1.1.2 Linux package exposes this tree under `UeSim/Content/model/`.
+The 1.5.0 Linux package exposes this tree under `UeSim/Content/model/`.
 
 `config.json` is the active robot configuration. Files in `sensors/` are templates. Editing a template does not change `config.json` until the launcher or a config-library operation applies it.
 

@@ -1,10 +1,10 @@
-# MATRiX v1.1.2 运动控制指南
+# MATRiX v1.5.0 运动控制指南
 
 XXG 在开源模式中隐藏，不作为本发布版的可选机器人；默认模型为 `xgb`。
 
 [返回中文 README](README_CN.md) | [English](Motion_Control.md)
 
-v1.1.2 开源发布包默认只使用内置运控。独立 `robot_mc` 不随包分发，需要时由用户自行下载。
+v1.5.0 开源发布包默认只使用内置运控。独立 `robot_mc` 不随包分发，需要时由用户自行下载。
 
 ## 1. 默认模式
 
@@ -39,10 +39,10 @@ rg -n '"inside_mc"' UeSim/Content/model/config/config.json
 当前源码注册的内置运控机型：
 
 ```text
-xgb  xg2  xgw  xgw2  zgws  zgwt  zgwsarm
+xgb  xg2  xgw  xgw2  zgws  zgwt  zgwsarm  go2
 ```
 
-`go2`、`go2w` 可作为仿真模型使用，但不在当前内置运控列表中。内置策略资源位于：
+Linux 1.5.0 Shipping 包已实测 `go2` 使用内置运控站立和行走。不同机型的动作以仿真内菜单为准。内置策略资源位于下列目录。
 
 ```text
 UeSim/Plugins/MatrixMotionControl/
@@ -60,11 +60,9 @@ UeSim/Saved/Logs/UeSim.log
 rg 'MatrixMotionControl|embedded motion|inside_mc' UeSim/Saved/Logs/UeSim.log
 ```
 
-### v1.1.2 随包内置运控范围
+### v1.5.0 随包内置运控范围
 
-随包 `robot_mc_provenance.json` 记录了 2026-09-08 的 0.6.6 集成：XXG 的 Walk、GaitWalk、Pace、Three、RPWalk、Run，XG2 Passive 趴下流程，以及 XGW2 起身轮关节锁定。动作以当前机型的内置菜单为准。
-
-模型文件存在不等于对应动作已启用。WMPOutdoor 深度/RSSM、Measured_Mlp 地形输入、XXG 25-motion Mimic、XG ZYShakeHand 和 XXG 手柄双击换挡未接入本次记录的内置通道。
+用当前机型的内置菜单查看支持的动作。
 
 ## 3. 手柄与 UDP
 
@@ -91,16 +89,16 @@ test -r /dev/input/js0 && echo 'gamepad ready'
 UDP 示例只使用 Python 标准库：
 
 ```bash
-python3 Tools/matrix_mc_udp_test.py stand
-python3 Tools/matrix_mc_udp_test.py walk --stand-first --forward 0.25 --duration 3
-python3 Tools/matrix_mc_udp_test.py rotate --yaw 0.25 --duration 2
-python3 Tools/matrix_mc_udp_test.py passive
+python3 Tools/send_gamepad_udp.py stand
+python3 Tools/send_gamepad_udp.py walk --stand-first --forward 0.25 --duration 3
+python3 Tools/send_gamepad_udp.py walk --yaw 0.25 --duration 2
+python3 Tools/send_gamepad_udp.py passive
 ```
 
 远程控制：
 
 ```bash
-python3 Tools/matrix_mc_udp_test.py --host <仿真器IP> stand
+python3 Tools/send_gamepad_udp.py --host <仿真器IP> stand
 ```
 
 内置运控默认监听 UDP `0.0.0.0:7447`。速度输入超过 0.5 秒未刷新会失效；UDP 没有执行确认，请同时观察仿真画面和日志。
@@ -121,7 +119,7 @@ python3 Tools/matrix_mc_udp_test.py --host <仿真器IP> stand
 
 ```text
 workspace/
-├── MATRiX_v1.1.2/
+├── MATRiX_v1.5.0/
 └── MATRiX_Robot_MC-v0.6.4-linux-x86_64/
 ```
 
@@ -142,7 +140,7 @@ chmod +x install_deps.sh run_mc.sh
 export ROBOT_TYPE=XG
 ```
 
-以下保留独立运控 v0.6.4 的历史配置示例，不代表当前外部 Release 的完整支持列表，也不同于随包内置运控的 0.6.6 集成记录：
+以下保留独立运控 v0.6.4 的历史配置示例，不代表当前外部 Release 的完整支持列表：
 
 | UeSim 模型 | 独立项目机型 | `ROBOT_TYPE` |
 |---|---|---|
@@ -152,7 +150,7 @@ export ROBOT_TYPE=XG
 | `zgws` / `zgwt` | `zsm-1w` | `ZGWS` |
 | `zgwsarm` | `zgwsarm` | `ZGWS_ARM` |
 
-值区分大小写。`xg2` 虽可使用 v1.1.2 内置运控，但不在 v0.6.4 外部项目公开的支持表中，不要自行推测 `ROBOT_TYPE`。独立项目的新版本可能调整支持列表和启动参数，始终以实际下载版本的 README 为准。
+值区分大小写。`xg2` 虽可使用 v1.5.0 内置运控，但不在 v0.6.4 外部项目公开的支持表中，不要自行推测 `ROBOT_TYPE`。独立项目的新版本可能调整支持列表和启动参数，始终以实际下载版本的 README 为准。
 
 ### 4.3 切换并启动
 

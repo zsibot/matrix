@@ -1,4 +1,4 @@
-# MATRiX v1.1.2 sensor configuration
+# MATRiX 1.5.0 sensor configuration
 
 [Usage](Getting_Started.md) | [中文](Sensor_Schemes_CN.md)
 

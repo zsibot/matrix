@@ -1,17 +1,17 @@
 # Robots and Maps
 
-XXG is hidden in open-source mode and is not a selectable robot in this release. The default model is `xgb`.
+The 1.5.0 open-source Linux edition uses `xgb` as its default robot.
 
 [README](../README.md) | [中文](Robots_and_Maps_CN.md)
 
-This page describes the MATRiX v1.1.2 Linux release. DLCs must match this release and its Unreal Engine build.
+This page describes the MATRiX 1.5.0 Linux release. DLCs must match this release and its Unreal Engine build.
 
 ## Robot models
 
 | Model key | MJCF assets | Embedded motion core | Notes |
 |---|---:|---:|---|
-| `go2` | Yes | No | Unitree Go2 model |
-| `go2w` | Yes | No | Wheeled Go2 variant |
+| `go2` | Yes | Yes | Built-in stand and walk verified |
+| `go2w` | Yes | See in-game actions | Wheeled Go2 model |
 | `xgb` | Yes | Yes | UI/protocol label may appear as `xg`; supports jump actions |
 | `xg2` | Yes | Yes | Second XG quadruped |
 | `xgw` | Yes | Yes | Wheeled XG variant |
@@ -20,7 +20,7 @@ This page describes the MATRiX v1.1.2 Linux release. DLCs must match this releas
 | `zgwt` | Yes | Yes | Embedded Passive / Stand / Walk |
 | `zgwsarm` | Yes | Yes | UI label may appear as `zgws_arm` |
 
-The model key must match the model directory and MJCF selected by `mujoco_model`. The embedded controller is registered for `xgb`, `xg2`, `xgw`, `xgw2`, `zgws`, `zgwt`, and `zgwsarm`. `go2` and `go2w` are simulation assets without a v1.1.2 built-in motion core.
+The model key must match the MJCF selected by `mujoco_model`. Check the in-game action menu for the active model. [Motion control](Motion_Control.md)
 
 ### Robot previews
 
@@ -38,28 +38,11 @@ The model key must match the model directory and MJCF selected by `mujoco_model`
     <td></td>
   </tr>
 </table>
-## Dynamic map catalog
+## Maps and DLC
 
-The open base package intentionally starts with an empty `UeSim/Content/model/MapDataTable.json`. On the map-selection screen:
+Use Resource Center or the bundled offline installer to add maps from BOS. The release catalogue lists the 31 map IDs and matching bundle names, including `Town10World`, `VeniceWorld` and `House4World`. [Map table](MapDataTable_opensource.json) · [DLC installation](Map_DLC.md)
 
-1. select **UPDATE LIST** to retrieve the current catalog;
-2. select **DOWNLOAD** below the required map;
-3. wait for the DLC download and mount to complete;
-4. enter the map when its card is marked ready.
-
-The catalog is the source of truth for the maps currently offered for v1.1.2. Do not rely on old numeric IDs or copy a catalog from another release.
-
-## DLC locations and loading
-
-For manual installation, download the required DLC from the [Baidu Netdisk mirror (code: `6sth`)](https://pan.baidu.com/s/1I87hQ9C8XzIGXgbyWk3i9A?pwd=6sth#list/path=%2F), extract the `.pak`, and place it in the preferred directory:
-
-```text
-UeSim/Saved/DLCs/*.pak
-```
-
-The runtime also scans `UeSim/Content/DLCs/*.pak`. Restart UeSim after manual installation. A `.pak` without a matching current catalog entry may be mounted but not shown as a card.
-
-See [Map_DLC.md](Map_DLC.md) for the complete automatic and manual workflow.
+In `CustomWorld`, use `-CustomScene` to load an MJCF scene with textures and collisions. [Tutorial and example](Map_Startup.md)
 
 ## Map previews
 
@@ -85,5 +68,3 @@ See [Map_DLC.md](Map_DLC.md) for the complete automatic and manual workflow.
     <td><img src="../demo_gif/Maps/Moon.png" alt="MoonWorld" width="280"/><br/><code>MoonWorld</code></td>
   </tr>
 </table>
-
-The open-source runtime excludes `UeSim/Content/model/xxg`.

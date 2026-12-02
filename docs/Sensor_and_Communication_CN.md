@@ -21,7 +21,7 @@ Content/model/config/sensors/
 └── config_zg.json
 ~~~
 
-v1.1.2 Linux 运行包位于 `UeSim/Content/model/config/`。
+1.5.0 Linux 运行包位于 `UeSim/Content/model/config/`。
 
 ## 当前传感器类型
 

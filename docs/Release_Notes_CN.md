@@ -1,31 +1,19 @@
-# MATRiX v1.1.2 发布说明
+# MATRiX 1.5.0 Linux 发布说明
 
-本版基于 2026-09-23 10:24（北京时间）的 Linux x86_64 打包产物；构建标识为 `20260923T022450476117Z-6596e3e1`。二进制和 PAK 与打包历史记录匹配。
+本次开源发行版为 Linux x86_64 Shipping，使用 Unreal Engine 5.8.2 与 MuJoCo 4.0.1。基础包可通过 BOS 下载完整包，也可通过 GitHub Release 下载分卷。31 张地图 DLC 通过 BOS 独立分发。 [下载与 SHA-256 校验](Release_Download_CN.md) · [中文主页](README_CN.md)
 
-## 本版配置与行为
+## 1.5.0 新增与改进
 
-- 默认模型为 `xgb`，模型路径为相对于 `UeSim/` 的 `Content/model/xgb/xgb.xml`。
-- 默认开启内置运控：`inside_mc=true`；保留 `network_mode=standalone`、`sensor_sync_mode=true`。
-- 初始 `robot.sensors` 为空。请在传感器设置中加载并应用方案，再进入仿真创建机器人；预设不会自动启用。
-- XXG 在开源模式中隐藏，不作为本发布版的可选机器人。
-- 保留 `config_default.json` 六传感器预设，以及 `config_semantic.json`、`config_rgb_semantic.json` 语义相机方案；语义输出为无损类别 ID PNG。
-- 更新运行文件与机器人选择界面资源，修复重新打包生成的启动脚本，移除主配置中的开发机绝对路径。
-- 同步中英文说明、公开配置示例、工具使用方式和可复用分卷打包脚本。
+- **从命令行直接进入指定地图。** 使用 `-UeSimConfig` 读取启动配置，按指定的机器人和传感器设置进入已安装的地图。教程演示如何为 `House4World` 和 `CustomWorld` 生成启动配置。 [命令行选图](Map_Startup_CN.md)
+- **载入自定义 MJCF/XML 场景。** 启动 `CustomWorld` 时通过 `-CustomScene` 指定场景文件路径。基础包随附工业训练场示例、2K 实拍贴图和图文教程，演示如何替换素材和设置碰撞。 [自定义场景教程](Map_Startup_CN.md#3-在-customworld-加载带纹理的-xml-场景)
+- **启动时在后台检查更新。** 程序直接进入设置。仅当检查成功且发现新版程序或已安装地图有更新时，显示简短提示。没有更新或检查失败时，启动流程照常继续。
 
-## 升级与启动
+## 修复
 
-完整解压 v1.1.2 到新目录，保留运行程序、Engine、插件与模型的配套关系。备份旧配置后按字段迁移；不要将 v1.1.1 配置目录整体覆盖到新包。启动命令为 `./UeSim.sh`。
+- **Linux 无窗口 Vulkan 稳定性。** 无窗口渲染会等待 GPU 完成当前帧再继续，修复复杂地图启动时退出以及相机、LiDAR 数据流中断的问题。
 
-首次使用时通过地图界面的 **UPDATE LIST** 和 **DOWNLOAD** 安装匹配的地图 DLC。内置运控无需单独启动控制器；切换到外部 `robot_mc` 时需另行下载，并先关闭内置运控。
+## 安装和升级
 
-传感器验证可先选择 `config_default.json`；语义图验证选择 `config_rgb_semantic.json`。工具参数 `--sensor-config` 只选择工具读取的文件，不会替仿真器激活方案。
+将基础包解压到新目录，从该目录运行 `./UeSim.sh`。保留旧安装备份，按需迁移机器人、传感器和网络设置。新版默认使用 `xgb` 并启用内置运控。采集数据前请先应用传感器方案。
 
-## 下载与校验
-
-GitHub Release 附件按每卷小于 2 GB 分割。下载全部分卷与 `SHA256SUMS`，校验后合并解压；不能混用不同版本的分卷。百度网盘请选择最新版本。直链和网盘独立同步，以实际提供的版本及校验文件为准。
-
-## 验证范围
-
-发布前核对启动脚本、Python 工具、配置与文档链接，并校验压缩包及分卷完整性。当前发布流程不运行真实 GPU 场景，不将源码测试记录等同于本次交互验收。
-
-本开源运行包不包含 `UeSim/Content/model/xxg` 模型目录。
+在资源中心安装与 1.5.0 匹配的地图，也可以使用随包离线安装器核对基础包指纹及 DLC 文件大小和 SHA-256。随包 Python 工具覆盖传感器查看、运动控制、投影、录制和云台。 [地图 DLC](Map_DLC_CN.md) · [快速上手](Getting_Started_CN.md) · [Python 工具](Python_Tools_CN.md)

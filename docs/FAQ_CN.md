@@ -2,7 +2,7 @@
 
 [中文主页](README_CN.md) | [快速开始](Getting_Started_CN.md)
 
-以下说明依据 MATRiX v1.1.2 Linux 运行包及对应源码整理。
+以下说明依据 MATRiX 1.5.0 Linux 运行包及对应源码整理。
 
 ## 启动与显示
 
@@ -39,13 +39,13 @@ UDP 手柄默认监听 `0.0.0.0:7447`，Zenoh endpoint 使用 TCP。TCP 与 UDP 
 
 **Q：跳跃按键没有效果**
 
-Jump（RB+X）与 FrontJump（RB+Y）只为 `xgb` 注册。其他 7 类内置运控模型目前只有 Passive、Stand 和 Walk。
+Jump（RB+X）与 FrontJump（RB+Y）只为 `xgb` 注册。其他机型请查看当前机器人的动作菜单。
 
 ## 传感器
 
 **Q：当前支持哪些传感器？**
 
-RGB、红外、深度、全景 RGB、鱼眼、通用 LiDAR、Mid-360、Airy、IMU、GPS 和里程计。旧 `wargb` / `wadepth` 已由 `fisheye` 取代，当前模板没有 `panoramadepth`。
+RGB、语义、红外、深度、全景 RGB、鱼眼、通用 LiDAR、Mid-360、Airy、IMU、GPS 和里程计。旧 `wargb` / `wadepth` 已由 `fisheye` 取代，当前模板没有 `panoramadepth`。
 
 **Q：深度图看起来几乎全白**
 
@@ -69,7 +69,7 @@ depth_m = R + G / 255
 
 **Q：DLC 应放在哪里？**
 
-推荐使用地图界面的 **UPDATE LIST** 和地图卡片下方的 **DOWNLOAD** 自动安装。手动安装目录为 `UeSim/Saved/DLCs/*.pak`，运行时也扫描 `UeSim/Content/DLCs/*.pak`。DLC 必须与 v1.1.2 Linux 包兼容。
+在资源中心下载地图，或使用随包安装器保存到 `UeSim/Saved/DLCs/`，启动时传入 `-UserDir="$PWD/UeSim"`。选择与 1.5.0 Linux Shipping 匹配的文件。 [BOS 地图与 DLC](Map_DLC_CN.md)
 
 **Q：添加 DLC 后一定要重启吗？**
 
@@ -78,6 +78,10 @@ depth_m = R + G / 255
 **Q：为什么旧文档中的地图 ID 不工作？**
 
 当前运行时按地图资产名称发现和打开地图，不应依赖旧的固定数字 ID。使用 `Town10World`、`YardWorld` 等实际名称，并以当前发布包列出的地图为准。
+
+**Q：怎样用命令直接进入地图或加载自己的 XML？**
+
+先安装匹配的 DLC，再通过 `-UeSimConfig` 传入启动配置。加载 MJCF 场景时进入 `CustomWorld`，并使用 `-CustomScene` 指向 XML 文件。 [图文教程](Map_Startup_CN.md)
 
 ## 模型与坐标
 
@@ -93,10 +97,10 @@ depth_m = R + G / 255
 
 **Q：文档中的 `Tools/` 在哪里？**
 
-v1.1.2 Release 包含 `Tools/`。从发布根目录运行 `python3 Tools/<脚本>.py --help`，工具清单见 [Python 工具](Python_Tools_CN.md)。
+1.5.0 Release 包含 `Tools/`。从发布根目录运行 `python3 Tools/<脚本>.py --help`，工具清单见 [Python 工具](Python_Tools_CN.md)。
 
 **Q：官方 Docker 脚本在哪里？**
 
 当前源码与文档仓库没有可验证的 Dockerfile、镜像定义或 `scripts/docker`。因此不能把旧 Docker 教程视为当前官方工作流。详见 [Docker 状态说明](Docker_Tutorial.md)。
 
-仍无法定位时，请保存平台、版本、`config.json`（移除密钥和私有地址）、复现步骤及相关日志，再通过 [Community](../README.md#-community) 获取支持。
+仍无法定位时，请保存平台、版本、`config.json`（移除密钥和私有地址）、复现步骤及相关日志，再通过 [Community](../README.md#community) 获取支持。

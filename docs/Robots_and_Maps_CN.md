@@ -1,17 +1,17 @@
 # 机器人与地图
 
-XXG 在开源模式中隐藏，不作为本发布版的可选机器人；默认模型为 `xgb`。
+1.5.0 开源 Linux 版的默认机器人为 `xgb`。
 
 [中文主页](README_CN.md) | [English](Robots_and_Maps.md)
 
-本文说明 MATRiX v1.1.2 Linux 运行包。地图 DLC 必须与该版本及其 Unreal Engine 构建匹配。
+本文说明 MATRiX 1.5.0 Linux 运行包。地图 DLC 必须与该版本及其 Unreal Engine 构建匹配。
 
 ## 机器人模型
 
 | 模型标识 | MJCF 资产 | 内置运控 | 说明 |
 |---|---:|---:|---|
-| `go2` | 有 | 无 | Unitree Go2 模型 |
-| `go2w` | 有 | 无 | Go2 轮式版本 |
+| `go2` | 有 | 有 | 已实测内置站立和行走 |
+| `go2w` | 有 | 以仿真内动作菜单为准 | Go2 轮足模型 |
 | `xgb` | 有 | 有 | UI/协议中可能显示为 `xg`；支持跳跃动作 |
 | `xg2` | 有 | 有 | 第二代 XG 四足模型 |
 | `xgw` | 有 | 有 | XG 轮足版本 |
@@ -20,7 +20,7 @@ XXG 在开源模式中隐藏，不作为本发布版的可选机器人；默认�
 | `zgwt` | 有 | 有 | 支持 Passive / Stand / Walk |
 | `zgwsarm` | 有 | 有 | UI 中可能显示为 `zgws_arm` |
 
-模型标识需要与模型目录及 `mujoco_model` 指向的 MJCF 匹配。v1.1.2 为 `xgb`、`xg2`、`xgw`、`xgw2`、`zgws`、`zgwt` 和 `zgwsarm` 注册了内置运控。`go2`、`go2w` 是仿真模型，不在当前内置运控列表中。
+模型标识需与 `mujoco_model` 指向的 MJCF 匹配。使用仿真内的动作菜单查看当前机型可用的运控动作。 [运控指南](Motion_Control_CN.md)
 
 ### 机器人预览
 
@@ -38,28 +38,11 @@ XXG 在开源模式中隐藏，不作为本发布版的可选机器人；默认�
     <td></td>
   </tr>
 </table>
-## 动态地图列表
+## 31 张地图与 DLC
 
-开源基础包的 `UeSim/Content/model/MapDataTable.json` 初始为空，这是正常状态。进入地图选择界面后：
+在资源中心选择并下载地图，或从 BOS 获取对应的 `.pak` 后用随包工具离线安装。查找 `Town10World`、`VeniceWorld`、`House4World` 等地图及其包名时，以本版目录为准。 [31 张地图表](MapDataTable_opensource.json) · [DLC 安装](Map_DLC_CN.md)
 
-1. 点击 **UPDATE LIST（更新列表）** 获取当前地图目录；
-2. 点击目标地图下方的 **DOWNLOAD（下载）**；
-3. 等待 DLC 下载和挂载完成；
-4. 地图卡片显示可进入后再选择地图。
-
-当前目录是 v1.1.2 可用地图的依据。不要继续使用旧数字地图 ID，也不要混用其他版本的目录。
-
-## DLC 目录与加载行为
-
-手动安装时，从[百度网盘（提取码：`6sth`）](https://pan.baidu.com/s/1I87hQ9C8XzIGXgbyWk3i9A?pwd=6sth#list/path=%2F)下载对应 DLC，解压 `.pak` 后放入推荐目录：
-
-```text
-UeSim/Saved/DLCs/*.pak
-```
-
-运行时也扫描 `UeSim/Content/DLCs/*.pak`。手动安装后重启 UeSim。只有 `.pak`、但当前地图列表中没有匹配条目时，程序可能已挂载地图但界面不显示卡片。
-
-完整流程见[地图与 DLC](Map_DLC_CN.md)。
+`CustomWorld` 支持用 `-CustomScene` 加载带纹理与碰撞的 MJCF 场景。 [图文教程](Map_Startup_CN.md)
 
 ## 地图预览
 
@@ -85,5 +68,3 @@ UeSim/Saved/DLCs/*.pak
     <td><img src="../demo_gif/Maps/Moon.png" alt="MoonWorld" width="280"/><br/><code>MoonWorld</code></td>
   </tr>
 </table>
-
-本开源运行包不包含 `UeSim/Content/model/xxg` 模型目录。

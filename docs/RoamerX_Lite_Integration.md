@@ -1,6 +1,8 @@
 # GENISOM RoamerX Open Integration with MATRiX v1.1.2
 
-[Usage guide](Getting_Started.md) | [Motion control](Motion_Control.md)
+[Current release guide](Getting_Started.md) · [Motion control](Motion_Control.md)
+
+> Historical integration reference for v1.1.2. Verify the external ROS 2 stack independently when using a newer release.
 
 > This document covers only the integration boundary exposed by the MATRiX v1.1.2 Linux runtime. RoamerX installation, packages, launch arguments, and navigation tuning remain owned by the `genisom_roamerx_open` project and must be checked against that project's current README.
 

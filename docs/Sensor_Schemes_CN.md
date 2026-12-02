@@ -1,4 +1,4 @@
-# MATRiX v1.1.2 传感器配置
+# MATRiX 1.5.0 传感器配置
 
 [使用教程](Getting_Started_CN.md) | [English](Sensor_Schemes.md)
 

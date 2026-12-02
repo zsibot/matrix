@@ -27,7 +27,7 @@ python3 Tools/visualize_lidar_camera_projection.py \
 先启动 MATRiX 仿真器，再在发布包根目录执行：
 
 ```bash
-cd /path/to/MATRiX_v1.1.2
+cd /path/to/MATRiX_v1.5.0
 python3 Tools/visualize_lidar_camera_projection.py
 ```
 
