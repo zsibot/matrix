@@ -19,6 +19,8 @@
 
 MATRiX 1.5.0 · Linux x86_64 Shipping · 7.57 GB Base · 31 separately downloadable maps · [Release notes](docs/Release_Notes.md)
 
+**[Video tutorial · First-time MATRiX setup on a fresh Linux system (Bilibili)](https://www.bilibili.com/video/BV1vj4J67EPv/)**
+
 Once you have the complete archive, open a Linux terminal in the directory containing it. The simulator requires a working Vulkan driver.
 
 ```bash

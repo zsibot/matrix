@@ -2,6 +2,8 @@
 
 [中文主页](README_CN.md) · [English](Getting_Started.md)
 
+[观看全新 Linux 系统上的首次安装与启动教程（B 站）](https://www.bilibili.com/video/BV1vj4J67EPv/)。
+
 ## 1. 下载并启动
 
 按照 [下载指南](Release_Download_CN.md) 下载并解压 Linux x86_64 基础包。在支持 Vulkan 的 Linux 桌面会话中进入解压后的 `MATRiX_v1.5.0` 目录。

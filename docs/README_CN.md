@@ -19,6 +19,8 @@
 
 MATRiX 1.5.0 · Linux x86_64 Shipping · 基础包 7.57 GB · 31 张地图按需下载 · [发布说明](Release_Notes_CN.md)
 
+**[视频教程 · 在全新的 Linux 系统上首次安装并使用 MATRiX（B 站）](https://www.bilibili.com/video/BV1vj4J67EPv/)**
+
 拿到完整压缩包后，在它所在的目录打开 Linux 终端。运行仿真需要可用的 Vulkan 驱动。
 
 ```bash

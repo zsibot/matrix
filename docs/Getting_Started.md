@@ -2,6 +2,8 @@
 
 [README](../README.md) · [简体中文](Getting_Started_CN.md)
 
+[Watch the first-time Linux installation and launch walkthrough on Bilibili](https://www.bilibili.com/video/BV1vj4J67EPv/).
+
 ## 1. Download and launch
 
 Follow the [download guide](Release_Download.md) to download and extract the Linux x86_64 Base. Open a terminal in the extracted `MATRiX_v1.5.0` directory in a Linux desktop session with a Vulkan driver.
