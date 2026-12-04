@@ -12,6 +12,12 @@
 
 </div>
 
+## MATRiX Flash
+
+**[Try MATRiX Flash in your browser](https://matrix-flash.genisomai.com/)**
+
+MATRiX Flash is a lightweight browser-based robot simulator. It runs MuJoCo physics via WebAssembly and renders with WebGPU. Build and edit scenes, interact with objects, and test built-in or custom robot controllers without installing anything locally. Sign-in currently requires a mainland China mobile number.
+
 ## Quick start
 
 - **[BOS complete archive](http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/MATRiX_v1.5.0_Linux_opensource.tar.gz)**. Download one archive and extract it directly.
