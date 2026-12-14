@@ -6,11 +6,17 @@
 
 **结合 Unreal Engine 渲染与 MuJoCo 物理的高保真机器人仿真平台。**
 
+**[打开 MATRiX 网页版（MATRiX Flash）](https://matrix-flash.genisomai.com/)** · 无需安装，登录即用
+
 <img src="../demo_gif/Forest.png" alt="MATRiX 中的四足机器人与森林步道" width="800"/>
 
 [快速开始](#快速开始) · [核心优势](#核心优势) · [仿真演示](#仿真演示) · [文档导航](#文档导航)
 
 </div>
+
+## MATRiX Flash
+
+MATRiX Flash 是 MATRiX 的网页版，通过 WebAssembly 运行 MuJoCo 物理仿真，使用 WebGPU 渲染。你可以在浏览器中搭建和编辑场景、与物体交互，并测试内置或自定义的机器人控制器。目前登录需要中国大陆手机号。
 
 ## 快速开始
 

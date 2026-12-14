@@ -6,6 +6,8 @@
 
 **High-fidelity robot simulation with Unreal Engine rendering and MuJoCo physics.**
 
+**[Open MATRiX Flash in your browser](https://matrix-flash.genisomai.com/)** · No installation required
+
 <img src="demo_gif/Forest.png" alt="A quadruped robot on a forest trail rendered in MATRiX" width="800"/>
 
 [Quick start](#quick-start) · [Why MATRiX](#why-matrix) · [Simulation demos](#simulation-demos) · [Documentation](#documentation)
@@ -14,9 +16,7 @@
 
 ## MATRiX Flash
 
-**[Try MATRiX Flash in your browser](https://matrix-flash.genisomai.com/)**
-
-MATRiX Flash is a lightweight browser-based robot simulator. It runs MuJoCo physics via WebAssembly and renders with WebGPU. Build and edit scenes, interact with objects, and test built-in or custom robot controllers without installing anything locally. Sign-in currently requires a mainland China mobile number.
+MATRiX Flash is the web version of MATRiX. It runs MuJoCo physics via WebAssembly and renders with WebGPU. Build and edit scenes, interact with objects, and test built-in or custom robot controllers. Sign-in currently requires a mainland China mobile number.
 
 ## Quick start
 
