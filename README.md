@@ -6,24 +6,26 @@
 
 **High-fidelity robot simulation with Unreal Engine rendering and MuJoCo physics.**
 
-**[Open MATRiX Flash in your browser](https://matrix-flash.genisomai.com/)** · No installation required
-
-<img src="demo_gif/Forest.png" alt="A quadruped robot on a forest trail rendered in MATRiX" width="800"/>
-
-[Quick start](#quick-start) · [Why MATRiX](#why-matrix) · [Simulation demos](#simulation-demos) · [Documentation](#documentation)
+**[Download MATRiX for Linux](#quick-start "Jump to the Linux x86_64 downloads and setup instructions")** · [Why MATRiX](#why-matrix) · [Simulation demos](#simulation-demos) · [Documentation](#documentation)
 
 </div>
 
-## MATRiX Flash
+> [!TIP]
+> **[Try MATRiX Flash in your browser ↗](https://matrix-flash.genisomai.com/ "Open the web simulator without downloading the Linux package")** · No installation required. Sign in with a mainland China mobile number.
+>
+> The web version uses MuJoCo via WebAssembly and renders with WebGPU. Build scenes, interact with objects, and test built-in or custom robot controllers.
 
-MATRiX Flash is the web version of MATRiX. It runs MuJoCo physics via WebAssembly and renders with WebGPU. Build and edit scenes, interact with objects, and test built-in or custom robot controllers. Sign-in currently requires a mainland China mobile number.
+<p align="center">
+  <img src="demo_gif/Forest.png" alt="A quadruped robot on a forest trail in MATRiX for Linux" width="800"/><br/>
+  <sub>MATRiX for Linux · Forest scene rendered with Unreal Engine</sub>
+</p>
 
 ## Quick start
 
+**MATRiX 1.5.0 for Linux x86_64** · Shipping · 7.57 GB Base · 31 separately downloadable maps · [Release notes](docs/Release_Notes.md)
+
 - **[BOS complete archive](http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/MATRiX_v1.5.0_Linux_opensource.tar.gz)**. Download one archive and extract it directly.
 - **[GitHub Release parts](https://github.com/zsibot/matrix/releases/tag/v1.5.0)**. Download all four parts and join them before extracting. [Join command](docs/Release_Download.md#github-release-parts)
-
-MATRiX 1.5.0 · Linux x86_64 Shipping · 7.57 GB Base · 31 separately downloadable maps · [Release notes](docs/Release_Notes.md)
 
 **[Video tutorial · First-time MATRiX setup on a fresh Linux system (Bilibili)](https://www.bilibili.com/video/BV1vj4J67EPv/)**
 

@@ -6,24 +6,26 @@
 
 **结合 Unreal Engine 渲染与 MuJoCo 物理的高保真机器人仿真平台。**
 
-**[打开 MATRiX 网页版（MATRiX Flash）](https://matrix-flash.genisomai.com/)** · 无需安装，登录即用
-
-<img src="../demo_gif/Forest.png" alt="MATRiX 中的四足机器人与森林步道" width="800"/>
-
-[快速开始](#快速开始) · [核心优势](#核心优势) · [仿真演示](#仿真演示) · [文档导航](#文档导航)
+**[下载 MATRiX 原版（Linux）](#快速开始 "查看 Linux x86_64 下载方式和启动命令")** · [核心优势](#核心优势) · [仿真演示](#仿真演示) · [文档导航](#文档导航)
 
 </div>
 
-## MATRiX Flash
+> [!TIP]
+> **[在线体验 MATRiX Flash 网页版 ↗](https://matrix-flash.genisomai.com/ "在浏览器中打开仿真器，无需下载 Linux 安装包")** · 无需安装，使用中国大陆手机号登录即用。
+>
+> 网页版通过 WebAssembly 运行 MuJoCo，使用 WebGPU 渲染。你可以在浏览器中搭建场景、与物体交互，并测试内置或自定义的机器人控制器。
 
-MATRiX Flash 是 MATRiX 的网页版，通过 WebAssembly 运行 MuJoCo 物理仿真，使用 WebGPU 渲染。你可以在浏览器中搭建和编辑场景、与物体交互，并测试内置或自定义的机器人控制器。目前登录需要中国大陆手机号。
+<p align="center">
+  <img src="../demo_gif/Forest.png" alt="MATRiX Linux 原版中的四足机器人与森林步道" width="800"/><br/>
+  <sub>MATRiX Linux 原版 · 使用 Unreal Engine 渲染的森林场景</sub>
+</p>
 
 ## 快速开始
 
+**MATRiX 1.5.0 Linux 原版（x86_64）** · Shipping · 基础包 7.57 GB · 31 张地图按需下载 · [发布说明](Release_Notes_CN.md)
+
 - **[BOS 完整包](http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/MATRiX_v1.5.0_Linux_opensource.tar.gz)**。下载单个压缩包，直接解压。
 - **[GitHub Release 分卷](https://github.com/zsibot/matrix/releases/tag/v1.5.0)**。下载 4 个分卷并合并，再解压。 [合并命令](Release_Download_CN.md#github-release-分卷)
-
-MATRiX 1.5.0 · Linux x86_64 Shipping · 基础包 7.57 GB · 31 张地图按需下载 · [发布说明](Release_Notes_CN.md)
 
 **[视频教程 · 在全新的 Linux 系统上首次安装并使用 MATRiX（B 站）](https://www.bilibili.com/video/BV1vj4J67EPv/)**
 
