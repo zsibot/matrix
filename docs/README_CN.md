@@ -22,49 +22,36 @@
 
 ## 快速开始
 
-**MATRiX 1.6.0 Linux 开源版（x86_64）** · Shipping · 基础包 6.59 GB · 35 张可选地图 · [发布说明](Release_Notes_CN.md)
+**MATRiX 1.6.0 R2 Linux 开源版（x86_64）** · Shipping · 基础包 6.59 GB · 35 张可选地图 · [发布说明](Release_Notes_CN.md)
 
-**[下载 Linux 完整包](https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/MATRiX_v1.6.0_Linux_opensource.tar.gz)** · [断点续传与 SHA-256 校验](Release_Download_CN.md) · [在线下载或复用地图](Map_DLC_CN.md)
+**[下载 Linux 完整包](https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/revisions/2/MATRiX_v1.6.0_Linux_opensource.tar.gz)** · [断点续传与 SHA-256 校验](Release_Download_CN.md) · [在线下载或复用地图](Map_DLC_CN.md)
 
-已安装 1.6.0 的用户可直接[启用在线补丁](#在线补丁)，保留现有地图，省去重新下载 6.59 GB 完整包。
+**首次安装**　R2 已内置累积补丁 3 和在线更新器。解压后直接启动，无需手动运行更新脚本。
 
-完整包和 35 张地图均可免登录下载。首次安装或从 1.5.x 升级时，请将 1.6.0 解压到新目录。
+**已安装 1.6.0**　[在原目录升级](#在线补丁)即可保留地图和配置，无需重新下载完整包。
 
 <details>
 <summary>BOS 完整包地址与 SHA-256</summary>
 
 ~~~text
-https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/MATRiX_v1.6.0_Linux_opensource.tar.gz
-SHA-256  4efbb5f844171e3870fda615240c3d90b6e56a41e27ddebe614f2ad724348223
+https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/revisions/2/MATRiX_v1.6.0_Linux_opensource.tar.gz
+SHA-256  ea99d9c7595708127f36f3576a94f59e82310e139712a74da0e94e9740153d9a
 ~~~
 
 </details>
 
 **[视频教程 · 在全新的 Linux 系统上首次安装并使用 MATRiX（B 站）](https://www.bilibili.com/video/BV1vj4J67EPv/)**
 
-在支持 Vulkan 的 Linux 桌面环境中，进入已校验的压缩包所在目录。
+### 启动与选图
+
+请使用支持 Vulkan 的 Linux 桌面。更新器需要系统 Python 3.10 或更新版本、`cryptography` 和 `zstd`。Ubuntu 可安装 `python3-cryptography`、`zstd` 和 `ca-certificates`。
+
+在空目录中下载并校验完整包，随后运行以下命令。使用 1.5.x 时请[单独安装 R2](Release_Download_CN.md#从-15x-升级)。
 
 ~~~bash
 tar -xzf MATRiX_v1.6.0_Linux_opensource.tar.gz &&
-  cd MATRiX_v1.6.0
-~~~
-
-### 在线补丁
-
-退出模拟器后，在包含 `UeSim.sh` 的安装目录运行以下命令。首次安装 **补丁 2** 约需下载 19 MB，完成后客户端会在启动时自动检查更新。需要 `wget`、`zstd` 和系统 Python 3.10 及以上版本（含 `cryptography`）。
-
-~~~bash
-wget -O matrix-setup-1.6.0.sh https://zskj-infra.bj.bcebos.com/matrix/deployment/opensource/Linux/v1.6.0/update_latest.sh &&
-  printf '%s  %s\n' 'b1dfa41d3318abc5fd7cfab73961114c1f8777bfb3f49b4532b1aceaf1fff6d8' 'matrix-setup-1.6.0.sh' | sha256sum -c - &&
-  bash matrix-setup-1.6.0.sh
-~~~
-
-后续启动时，若有新补丁，选择“立即更新”会校验签名、安装并自动重启。选择“暂不更新”即可进入设置。也可运行 `./update_latest.sh --check` 查看变更，退出程序后执行 `./update_latest.sh` 安装。 [离线安装、校验与回滚](Release_Download_CN.md#在线补丁)
-
-### 启动与选图
-
-~~~bash
-./UeSim.sh -vulkan -UserDir="$PWD/UeSim"
+  cd MATRiX_v1.6.0 &&
+  ./UeSim.sh -vulkan -UserDir="$PWD/UeSim"
 ~~~
 
 在设置界面打开**资源中心 → 检查更新**，在“可下载”中勾选 `House2World`，点击“下载所选”。在“下载任务”中确认安装完成后，返回设置界面选择地图。后续启动请沿用相同的 `-UserDir`。
@@ -72,6 +59,12 @@ wget -O matrix-setup-1.6.0.sh https://zskj-infra.bj.bcebos.com/matrix/deployment
 默认机器人为 `xgb`，已启用内置运控。采集数据前，请先应用 `config_default.json` 或其他传感器方案。
 
 [首次启动指南](Getting_Started_CN.md) · [断点续传](Release_Download_CN.md#下载与断点续传) · [版本元数据](releases/v1.6.0.json)
+
+### 在线补丁
+
+启动时客户端自动检查更新。已是最新版时直接进入设置。有新补丁时，选择“立即更新”会校验签名、安装并自动重启，选择“暂不更新”可继续进入设置。
+
+安装目录已有 `update_latest.sh` 时，直接启动即可。仅最初发布的 1.6.0 需要[一次性接入更新器](Release_Download_CN.md#在线补丁)。也可在退出程序后运行 `./update_latest.sh --check` 查看更新，运行 `./update_latest.sh` 安装。
 
 ## 核心优势
 

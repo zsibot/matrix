@@ -14,7 +14,7 @@ Online installations live under `UeSim/Saved/Packages/map/<ID>/<revision>/`. Map
 
 ## Optional command-line updates
 
-Close the simulator. [Patch 2](Release_Download.md#online-patches) installs `Tools/online_maps.py`. If you use the original 1.6.0 archive, you can also save [online_maps.py](../Tools/online_maps.py) to its `Tools/` directory. Run the following commands from the installation root using Python 3.10 or later.
+Close the simulator. 1.6.0 R2 and [Patch 2 or later](Release_Download.md#online-patches) include `Tools/online_maps.py`. With the original 1.6.0 archive, you can also save [online_maps.py](../Tools/online_maps.py) in its `Tools/` directory. Run the following commands from the installation root using Python 3.10 or later.
 
 ~~~bash
 python3 -I Tools/online_maps.py --check

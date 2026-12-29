@@ -1,28 +1,32 @@
-# Download MATRiX 1.6.0 for Linux
+# Download MATRiX 1.6.0 R2 for Linux
 
 [README](../README.md) · [简体中文](Release_Download_CN.md) · [Release notes](Release_Notes.md)
 
-The Linux x86_64 Shipping archive is **6,592,360,473 bytes**. It includes the simulator and Python tools. Choose from [35 optional maps](MapDataTable_opensource.json) or [reuse a matching PAK](Map_DLC.md). If you already have the archive, [verify it](#verify-the-archive) and skip the download.
+The Linux x86_64 Shipping archive is **6,592,507,326 bytes**. It includes Patch 3, startup checks and Python tools. [Download any of the 35 maps](MapDataTable_opensource.json) or [reuse matching maps](Map_DLC.md). Already on 1.6.0? Skip to [online patches](#online-patches).
 
 ## Download and resume
 
-[Download the Base](https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/MATRiX_v1.6.0_Linux_opensource.tar.gz) directly from BOS, or run the command below. Repeat it in the same directory to resume an interrupted transfer. The open-source release is publicly readable. You can skip the access request in the bundled release notes. See [release metadata](releases/v1.6.0.json) for the catalogue snapshot and checksums.
+[Download R2 from BOS](https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/revisions/2/MATRiX_v1.6.0_Linux_opensource.tar.gz) or run the following command in an empty directory. Repeat it there to resume an interrupted R2 download. The Base and maps are public. See [release metadata](releases/v1.6.0.json) for the checksums.
 
 ~~~bash
-wget -c https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/MATRiX_v1.6.0_Linux_opensource.tar.gz
+wget -c https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/revisions/2/MATRiX_v1.6.0_Linux_opensource.tar.gz
 ~~~
+
+R2 and the original archive share a filename. Keep them in separate directories. To finish a partial download of the original, use the [original URL](https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/MATRiX_v1.6.0_Linux_opensource.tar.gz) and [matching checksum](https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/MATRiX_v1.6.0_Linux_opensource.tar.gz.sha256).
 
 ## Verify the archive
 
 Run this check from the directory containing the archive. Continue only if it prints `OK`.
 
 ~~~bash
-printf '%s  %s\n' '4efbb5f844171e3870fda615240c3d90b6e56a41e27ddebe614f2ad724348223' 'MATRiX_v1.6.0_Linux_opensource.tar.gz' | sha256sum -c -
+printf '%s  %s\n' 'ea99d9c7595708127f36f3576a94f59e82310e139712a74da0e94e9740153d9a' 'MATRiX_v1.6.0_Linux_opensource.tar.gz' | sha256sum -c -
 ~~~
 
 ## Extract the archive
 
-Use a fresh directory on a Linux desktop with a working Vulkan driver.
+Use a Linux desktop with Vulkan. The updater needs system Python 3.10 or later, `cryptography` and `zstd`. On Ubuntu, install `python3-cryptography`, `zstd` and `ca-certificates`.
+
+Extract to a new directory. With R2, go straight to [Start the simulator](#start-the-simulator). No initial update is needed.
 
 ~~~bash
 tar -xzf MATRiX_v1.6.0_Linux_opensource.tar.gz &&
@@ -31,9 +35,29 @@ tar -xzf MATRiX_v1.6.0_Linux_opensource.tar.gz &&
 
 ## Online patches
 
-Close the simulator. In the directory containing `UeSim.sh`, run this once to install **Patch 2** and enable startup checks. The download is about 19 MB for an unpatched installation. You’ll need `wget`, `zstd` and system Python 3.10+ with `cryptography`.
+The product version stays at 1.6.0. R2 includes `oss-160-3`, which fixes certificate loading for Linux map downloads and keeps the [map updater](Map_DLC.md).
 
-On Ubuntu, the packages are `wget`, `zstd` and `python3-cryptography`. Keep at least 1 GiB free for temporary files and rollback. Save the bootstrap script under the name shown below. The installer creates `update_latest.sh` itself.
+| Current installation | Action | Download for Patch 3 |
+|---|---|---:|
+| 1.6.0 R2 or Patch 3 | Launch normally | 0 B |
+| Patch 2 | Launch and choose **Update now** | About 8.54 MB |
+| Patch 1 | Launch and choose **Update now** | About 8.55 MB |
+| Original 1.6.0 without `update_latest.sh` | Complete the one-time setup below | About 19.38 MB |
+
+The simulator checks for updates at startup. If you are up to date, it opens setup directly. When a patch is available, choose **Update now** (立即更新) to verify, install and restart, or **Later** (暂不更新) to continue to setup.
+
+After closing the simulator, you can also run `./update_latest.sh --check` to preview changes or `./update_latest.sh` to install them. Use `./update_latest.sh --check --json` for the patch ID and download size. If the service is unavailable, startup continues. Unattended and offscreen runs skip the dialog, as does `-NoPatchCheck`.
+
+<details>
+<summary>Startup prompt for Patch 3 on a Linux installation running Patch 2</summary>
+
+![Startup prompt for Patch 3 on a Linux installation running Patch 2](releases/1.6.0-startup-update.png)
+
+</details>
+
+### One-time setup for the original 1.6.0 only
+
+Close the simulator and run this in the directory containing `UeSim.sh`. Install `wget` and the dependencies above. Leave at least 1 GiB free for installation and rollback. Save the bootstrap script under the name shown here. The installer creates `update_latest.sh`.
 
 ~~~bash
 wget -O matrix-setup-1.6.0.sh https://zskj-infra.bj.bcebos.com/matrix/deployment/opensource/Linux/v1.6.0/update_latest.sh &&
@@ -41,20 +65,9 @@ wget -O matrix-setup-1.6.0.sh https://zskj-infra.bj.bcebos.com/matrix/deployment
   bash matrix-setup-1.6.0.sh
 ~~~
 
-On later launches, **Update now** (立即更新) installs the signed patch and restarts the simulator. Choose **Later** (暂不更新) to continue to setup. You can also run `./update_latest.sh --check` to preview changes and `./update_latest.sh` to install them after closing the simulator.
-
-Patch 2 includes Patch 1 and the [online map tool](Map_DLC.md). The product version stays at 1.6.0. Use `./update_latest.sh --check --json` to see the patch ID and download size. The current patch is `oss-160-2`. If the update service is unavailable, startup continues. Unattended and offscreen runs skip the dialog, as does `-NoPatchCheck`.
-
-<details>
-<summary>Startup prompt on a Linux installation with Patch 1 when Patch 2 became available</summary>
-
-![Startup prompt on a Linux installation with Patch 1 when Patch 2 became available](releases/1.6.0-startup-update.png)
-
-</details>
-
 ### Offline installation and rollback
 
-For a machine without network access, transfer the [offline kit](https://zskj-infra.bj.bcebos.com/matrix/deployment/opensource/Linux/v1.6.0/MATRiX-OpenPatch-1.6.0.tar.gz) and [its checksum](https://zskj-infra.bj.bcebos.com/matrix/deployment/opensource/Linux/v1.6.0/MATRiX-OpenPatch-1.6.0.tar.gz.sha256) to `~/Downloads`. From the installation directory, verify and extract the kit, then run the included installer.
+For a machine without network access, transfer the [offline kit](https://zskj-infra.bj.bcebos.com/matrix/deployment/opensource/Linux/v1.6.0/kits/3/MATRiX-OpenPatch-1.6.0.tar.gz) and [its checksum](https://zskj-infra.bj.bcebos.com/matrix/deployment/opensource/Linux/v1.6.0/kits/3/MATRiX-OpenPatch-1.6.0.tar.gz.sha256) to `~/Downloads`. From the installation directory, verify and extract the kit, then run the included installer.
 
 ~~~bash
 (cd "$HOME/Downloads" && sha256sum -c MATRiX-OpenPatch-1.6.0.tar.gz.sha256 &&
@@ -62,7 +75,7 @@ For a machine without network access, transfer the [offline kit](https://zskj-in
   bash "$HOME/Downloads/MATRiX-OpenPatch-1.6.0/install.sh"
 ~~~
 
-Keep `.matrix-patches/` for recovery. With the simulator closed, run `./update_latest.sh --rollback` to undo the last installation. Rolling all the way back to the original archive also removes the update tools. If a managed file has local edits, the installer stops to protect them.
+Patch 3 is part of the R2 Base. Only updates you install on top of R2 can be rolled back. Keep `.matrix-patches/` for recovery. With the simulator closed, run `./update_latest.sh --rollback` to undo the last installation. Rolling all the way back to the original archive also removes the update tools. If a managed file has local edits, the installer stops to protect them.
 
 ## Start the simulator
 

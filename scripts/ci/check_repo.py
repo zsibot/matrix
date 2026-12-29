@@ -22,12 +22,18 @@ def check_bos_manifest(path, manifest):
         raise ValueError('invalid BOS Base SHA-256')
 
     archive_url = urlsplit(manifest['archive_url'])
-    prefix = archive_url.path.removesuffix(f'/{version}/Linux/{archive}')
+    revision = manifest.get('base_revision', 1)
+    if type(revision) is not int or revision < 1:
+        raise ValueError('invalid BOS Base revision')
+    directory = f'{version}/Linux'
+    if revision > 1:
+        directory += f'/revisions/{revision}'
+    prefix = archive_url.path.removesuffix(f'/{directory}/{archive}')
     if (archive_url.scheme not in ('http', 'https') or not archive_url.netloc
             or prefix == archive_url.path or archive_url.query or archive_url.fragment):
         raise ValueError('invalid BOS Base URL')
     for key, relative in (
-        ('archive_checksum_url', f'{version}/Linux/{archive}.sha256'),
+        ('archive_checksum_url', f'{directory}/{archive}.sha256'),
         ('release_manifest_url', f'{version}/Linux/release.json'),
         ('map_index_url', 'v2/opensource/Linux/index.json'),
     ):
@@ -45,6 +51,11 @@ def check_bos_manifest(path, manifest):
             raise ValueError(f'invalid runtime build SHA-256 for {key}')
     if manifest['map_count'] <= 0 or manifest['map_count'] != build['map_count']:
         raise ValueError('BOS map count differs from runtime build metadata')
+    if revision > 1 and 'patch_id' in build:
+        updates = manifest['program_updates']
+        if (build['patch_id'] == updates['patch_id']
+                and build['runtime_sha256'] != updates['patched_runtime_sha256']):
+            raise ValueError('bundled patch and online runtime checksums differ')
 
 
 def main():

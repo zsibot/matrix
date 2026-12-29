@@ -22,49 +22,36 @@
 
 ## Quick start
 
-**MATRiX 1.6.0 for Linux x86_64** · Shipping · 6.59 GB Base · 35 optional maps · [Release notes](docs/Release_Notes.md)
+**MATRiX 1.6.0 R2 for Linux x86_64** · Shipping · 6.59 GB Base · 35 optional maps · [Release notes](docs/Release_Notes.md)
 
-**[Download the Linux archive](https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/MATRiX_v1.6.0_Linux_opensource.tar.gz)** · [Resume and verify SHA-256](docs/Release_Download.md) · [Download or reuse maps](docs/Map_DLC.md)
+**[Download the Linux archive](https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/revisions/2/MATRiX_v1.6.0_Linux_opensource.tar.gz)** · [Resume and verify SHA-256](docs/Release_Download.md) · [Download or reuse maps](docs/Map_DLC.md)
 
-Already on 1.6.0? [Enable online patches](#online-patches) once to keep your maps and avoid another 6.59 GB download.
+**New installation** · R2 includes cumulative Patch 3 and the updater. Extract the archive and launch the simulator. No setup script is needed.
 
-The Base and 35 maps are available without signing in. For a new installation or an upgrade from 1.5.x, extract 1.6.0 into a new directory.
+**Already on 1.6.0?** [Update in place](#online-patches) to keep your maps and settings and skip the full download.
 
 <details>
 <summary>BOS archive address and SHA-256</summary>
 
 ~~~text
-https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/MATRiX_v1.6.0_Linux_opensource.tar.gz
-SHA-256  4efbb5f844171e3870fda615240c3d90b6e56a41e27ddebe614f2ad724348223
+https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/revisions/2/MATRiX_v1.6.0_Linux_opensource.tar.gz
+SHA-256  ea99d9c7595708127f36f3576a94f59e82310e139712a74da0e94e9740153d9a
 ~~~
 
 </details>
 
 **[Video tutorial · First-time MATRiX setup on a fresh Linux system (Bilibili)](https://www.bilibili.com/video/BV1vj4J67EPv/)**
 
-On a Linux desktop with Vulkan, open a terminal in the directory containing the verified archive.
+### Launch and choose a map
+
+Use a Linux desktop with Vulkan. The updater needs system Python 3.10 or later, `cryptography` and `zstd`. On Ubuntu, install `python3-cryptography`, `zstd` and `ca-certificates`.
+
+Download and verify the archive in an empty directory, then run the following commands. If you use 1.5.x, [install R2 separately](docs/Release_Download.md#upgrade-from-15x).
 
 ~~~bash
 tar -xzf MATRiX_v1.6.0_Linux_opensource.tar.gz &&
-  cd MATRiX_v1.6.0
-~~~
-
-### Online patches
-
-Close the simulator. In the directory containing `UeSim.sh`, run this once to install **Patch 2** and enable startup checks. The download is about 19 MB for an unpatched installation. You’ll need `wget`, `zstd` and system Python 3.10+ with `cryptography`.
-
-~~~bash
-wget -O matrix-setup-1.6.0.sh https://zskj-infra.bj.bcebos.com/matrix/deployment/opensource/Linux/v1.6.0/update_latest.sh &&
-  printf '%s  %s\n' 'b1dfa41d3318abc5fd7cfab73961114c1f8777bfb3f49b4532b1aceaf1fff6d8' 'matrix-setup-1.6.0.sh' | sha256sum -c - &&
-  bash matrix-setup-1.6.0.sh
-~~~
-
-On later launches, **Update now** (立即更新) installs the signed patch and restarts the simulator. Choose **Later** (暂不更新) to continue to setup. You can also run `./update_latest.sh --check` to preview changes and `./update_latest.sh` to install them after closing the simulator. [Offline installation, verification and rollback](docs/Release_Download.md#online-patches)
-
-### Launch and choose a map
-
-~~~bash
-./UeSim.sh -vulkan -UserDir="$PWD/UeSim"
+  cd MATRiX_v1.6.0 &&
+  ./UeSim.sh -vulkan -UserDir="$PWD/UeSim"
 ~~~
 
 On the setup screen, open **Resource center → Check for updates**. Select `House2World` under **Available**, click **Download selected**, then follow **Download tasks**. When installation finishes, return to setup and select the map. Keep the same `-UserDir` on later launches.
@@ -72,6 +59,12 @@ On the setup screen, open **Resource center → Check for updates**. Select `Hou
 The default robot is `xgb` with built-in motion control. Apply `config_default.json` or another sensor preset before collecting data.
 
 [First-run guide](docs/Getting_Started.md) · [Resume a download](docs/Release_Download.md#download-and-resume) · [Release metadata](docs/releases/v1.6.0.json)
+
+### Online patches
+
+The simulator checks for updates at startup. If you are up to date, it opens setup directly. When a patch is available, choose **Update now** (立即更新) to verify, install and restart, or **Later** (暂不更新) to continue to setup.
+
+If your installation already contains `update_latest.sh`, just launch it. Only the original 1.6.0 archive needs [one-time setup](docs/Release_Download.md#online-patches). After closing the simulator, you can also run `./update_latest.sh --check` to preview changes or `./update_latest.sh` to install them.
 
 ## Why MATRiX
 

@@ -14,7 +14,7 @@ Linux 基础包支持 [35 张可选地图](MapDataTable_opensource.json)。地�
 
 ## 可选的命令行更新工具
 
-先关闭客户端。[补丁 2](Release_Download_CN.md#在线补丁) 已包含 `Tools/online_maps.py`。使用原版 1.6.0 也可单独将 [online_maps.py](../Tools/online_maps.py) 保存到安装目录的 `Tools/` 下。使用 Python 3.10 或更高版本，在安装目录下执行以下命令。
+先关闭客户端。1.6.0 R2 和[补丁 2 及以上](Release_Download_CN.md#在线补丁)均包含 `Tools/online_maps.py`。使用原版 1.6.0 时也可将 [online_maps.py](../Tools/online_maps.py) 单独保存到安装目录的 `Tools/` 下。使用 Python 3.10 或更高版本，在安装目录执行以下命令。
 
 ~~~bash
 python3 -I Tools/online_maps.py --check
