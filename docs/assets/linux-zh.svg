@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="76" viewBox="0 0 288 76" role="img" aria-labelledby="title">
+  <title id="title">BOS 单文件下载，6.59 GB</title>
+  <defs>
+    <linearGradient id="surface" x2="1" y2=".25">
+      <stop stop-color="#006557"/>
+      <stop offset="1" stop-color="#00816f"/>
+    </linearGradient>
+    <clipPath id="edge"><rect x="3" y="3" width="282" height="70" rx="11"/></clipPath>
+  </defs>
+  <rect x="3.5" y="3.5" width="281" height="69" rx="10.5" fill="url(#surface)" stroke="#037062"/>
+  <g clip-path="url(#edge)" fill="none" stroke="#a4ffdf" opacity=".24">
+    <path d="M219 82q31-12 42-36t45-36 M229 84q29-12 40-36t42-32 M241 85q26-12 36-34t39-29 M253 86q22-12 32-32t36-26"/>
+  </g>
+  <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 43h-1a8 8 0 0 1-1-16 11.5 11.5 0 0 1 22 3 6.6 6.6 0 0 1-1 13h-2"/>
+    <path d="M38.5 33v21m-6.5-6.5 6.5 6.5 6.5-6.5" stroke="#a4ffdf"/>
+  </g>
+  <g font-family="Arial, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif">
+    <text x="72" y="34" font-size="18" font-weight="700" fill="#ffffff">下载 Linux 完整包</text>
+    <text x="72" y="55" font-size="13.5" font-weight="500" fill="#d5fff4">BOS  ·  单文件  ·  6.59 GB</text>
+  </g>
+</svg>

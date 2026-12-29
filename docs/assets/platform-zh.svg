@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="112" viewBox="0 0 900 112" role="img" aria-labelledby="title">
+  <title id="title">9 款机器人，35 张地图，MuJoCo 物理仿真目标频率 500 Hz</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2=".55">
+      <stop stop-color="#eafaf3"/><stop offset=".5" stop-color="#f2fbfa"/><stop offset="1" stop-color="#eaf5ff"/>
+    </linearGradient>
+    <pattern id="grid" width="13" height="13" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".95" fill="#7ab7bb" opacity=".25"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="112" rx="6" fill="url(#sky)"/>
+  <rect width="900" height="112" rx="6" fill="url(#grid)"/>
+  <path stroke="#bedfe0" d="M283 21v70M571 21v70"/>
+  <g stroke="#008575" stroke-linejoin="round" stroke-linecap="round" fill="none" stroke-width="3.4">
+    <g transform="translate(42 27)">
+      <path stroke="#3188bc" d="m14 18 19 18-14 19m31-38 12 18-11 18"/>
+      <path d="M5 9 15 5h31l10 5v10H12l-7-3zM14 20l9 15L9 54m36-34 8 15-13 19M6 54h5m26 0h5"/>
+      <circle cx="15" cy="15" r="3.9" fill="#effbfb"/><circle cx="44" cy="15" r="3.9" fill="#effbfb"/>
+    </g>
+    <g transform="translate(324 25)">
+      <path d="m3 24 27-12 28 12-28 13zM3 34l27 13 28-13"/>
+      <path stroke="#3188bc" d="m3 44 27 13 28-13"/>
+      <path fill="#effbfb" d="M41 14c0 7-10 16-10 16s-10-9-10-16a10 10 0 1 1 20 0Z"/>
+      <circle cx="31" cy="14" r="2.5" fill="#008575" stroke="none"/>
+    </g>
+    <g transform="translate(612 23)">
+      <circle cx="31" cy="33" r="28" stroke="#3188bc" stroke-dasharray="28 5 3 6"/>
+      <path d="M0 35h15l8-17 10 30 8-21 5 8h17"/>
+    </g>
+  </g>
+  <g font-family="Arial, sans-serif" font-weight="bold" font-size="47" fill="#0f374e">
+    <text x="127" y="56">9</text><text x="409" y="56">35</text><text x="699" y="56">500<tspan dx="9" fill="#008575" font-size="27">Hz</tspan></text>
+  </g>
+  <g font-family="Arial, Microsoft YaHei, sans-serif" font-size="23" font-weight="500" fill="#27526a">
+    <text x="128" y="88">机器人型号</text>
+    <text x="410" y="88">可选地图</text>
+    <text x="700" y="88" font-size="21">物理仿真目标频率</text>
+  </g>
+</svg>

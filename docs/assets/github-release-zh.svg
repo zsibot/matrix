@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="288" height="76" viewBox="0 0 288 76" role="img" aria-labelledby="title">
+  <title id="title">GitHub Release，下载 4 个分卷和 SHA256SUMS</title>
+  <defs>
+    <linearGradient id="surface" x2="1" y2=".25">
+      <stop stop-color="#e6f3ff"/>
+      <stop offset="1" stop-color="#f3faff"/>
+    </linearGradient>
+    <clipPath id="edge"><rect x="3" y="3" width="282" height="70" rx="11"/></clipPath>
+  </defs>
+  <rect x="3.5" y="3.5" width="281" height="69" rx="10.5" fill="url(#surface)" stroke="#9fc5df"/>
+  <g clip-path="url(#edge)" fill="none" stroke="#5395c8" opacity=".29">
+    <path d="M219 82q31-12 42-36t45-36 M229 84q29-12 40-36t42-32 M241 85q26-12 36-34t39-29 M253 86q22-12 32-32t36-26"/>
+  </g>
+  <g fill="none" stroke="#17628d" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m21 29 17.5-8 17.5 8-17.5 8z" fill="#c6e8fc"/>
+    <path d="m21 35 17.5 8 17.5-8m-35 6 17.5 8 17.5-8m-35 6 17.5 8 17.5-8"/>
+  </g>
+  <g font-family="Arial, 'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif">
+    <text x="72" y="34" font-size="18" font-weight="700" fill="#123f63">GitHub 分卷下载</text>
+    <text x="72" y="55" font-size="13.5" font-weight="500" fill="#305e7e">4 个分卷 + SHA256SUMS</text>
+  </g>
+</svg>

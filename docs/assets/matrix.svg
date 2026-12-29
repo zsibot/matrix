@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="146" viewBox="0 0 1080 146" role="img" aria-labelledby="title">
+  <title id="title">MATRiX</title>
+  <defs>
+    <linearGradient id="light">
+      <stop stop-color="#dff8ef"/><stop offset=".36" stop-color="#f4fcf9"/>
+      <stop offset=".64" stop-color="#f5faff"/><stop offset="1" stop-color="#dff1ff"/>
+    </linearGradient>
+    <linearGradient id="accent" x2=".85" y2="1">
+      <stop stop-color="#0bb38b"/><stop offset="1" stop-color="#0081aa"/>
+    </linearGradient>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r=".8" fill="#429cb2" opacity=".24"/>
+    </pattern>
+    <path id="contour" d="M-56 138C-12 127 4 51 59 47s62 52 119 23S208-8 255-34"/>
+    <g id="band" fill="none" stroke-width="1.25">
+      <use href="#contour" transform="translate(-32 -80)"/>
+      <use href="#contour" transform="translate(-28 -70)"/>
+      <use href="#contour" transform="translate(-24 -60)"/>
+      <use href="#contour" transform="translate(-20 -50)"/>
+      <use href="#contour" transform="translate(-16 -40)"/>
+      <use href="#contour" transform="translate(-12 -30)"/>
+      <use href="#contour" transform="translate(-8 -20)"/>
+      <use href="#contour" transform="translate(-4 -10)"/>
+      <use href="#contour" transform="translate(0 0)"/>
+      <use href="#contour" transform="translate(4 10)"/>
+      <use href="#contour" transform="translate(8 20)"/>
+      <use href="#contour" transform="translate(12 30)"/>
+      <use href="#contour" transform="translate(16 40)"/>
+      <use href="#contour" transform="translate(20 50)"/>
+      <use href="#contour" transform="translate(24 60)"/>
+      <use href="#contour" transform="translate(28 70)"/>
+      <use href="#contour" transform="translate(32 80)"/>
+      <use href="#contour" transform="translate(36 90)"/>
+      <use href="#contour" transform="translate(40 100)"/>
+    </g>
+  </defs>
+  <rect width="1080" height="146" rx="14" fill="url(#light)"/>
+  <rect width="1080" height="146" rx="14" fill="url(#dots)"/>
+  <use href="#band" stroke="#addfcd" opacity=".8"/>
+  <use href="#band" transform="translate(1080 146) rotate(180)" stroke="#acd7ee" opacity=".82"/>
+  <g fill="none" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round">
+    <path d="M-10 113Q28 104 63 77C113 36 131 122 182 94S185 32 249 38L296 38" stroke="#079a83"/>
+    <path d="M1088 32Q1022 31 1007 82C992 131 971 127 919 75S882 117 788 109" stroke="#1686b8"/>
+  </g>
+  <g fill="#fff" stroke-width="3">
+    <circle cx="63" cy="77" r="6" stroke="#0a9f86"/><circle cx="182" cy="94" r="6" stroke="#0a9f86"/>
+    <circle cx="919" cy="75" r="6" stroke="#0781b3"/><circle cx="1007" cy="82" r="6" stroke="#0781b3"/>
+  </g>
+  <g transform="translate(353 40) scale(.578 .60) skewX(-5)" fill="#13354b" fill-rule="evenodd">
+    <path d="M0 110V0H30L65 60L100 0H130V110H103V43L73 94H57L27 43V110Z"/>
+    <path d="M135 110L189 0H221L274 110H244L235 90H174L165 110ZM184 67H225L205 24Z"/>
+    <path d="M246 0H355V24H315V110H287V24H246Z"/>
+    <path d="M367 0H437Q478 0 478 37Q478 64 454 72L485 110H450L424 76H395V110H367ZM395 24V53H435Q450 53 450 38Q450 24 435 24Z"/>
+    <path d="M494 34H521V110H494Z"/>
+    <path d="M494 0H521V23H494Z" fill="#09aa8c"/>
+    <path d="M530 0H565L650 110H615Z"/>
+    <path fill="url(#accent)" d="M530 110L571 57L588 79L565 110Z M595 32L619 0H653L612 54Z"/>
+  </g>
+</svg>

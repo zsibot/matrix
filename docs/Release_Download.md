@@ -6,6 +6,10 @@ The Linux x86_64 Shipping archive is **6,592,507,326 bytes**. It includes Patch 
 
 ## Download and resume
 
+Choose one source. BOS offers a single archive. The four parts from [GitHub Release](#github-release) produce the same archive when joined.
+
+### BOS
+
 [Download R2 from BOS](https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/revisions/2/MATRiX_v1.6.0_Linux_opensource.tar.gz) or run the following command in an empty directory. Repeat it there to resume an interrupted R2 download. The Base and maps are public. See [release metadata](releases/v1.6.0.json) for the checksums.
 
 ~~~bash
@@ -13,6 +17,22 @@ wget -c https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/revisions/2/MATRiX_v
 ~~~
 
 R2 and the original archive share a filename. Keep them in separate directories. To finish a partial download of the original, use the [original URL](https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/MATRiX_v1.6.0_Linux_opensource.tar.gz) and [matching checksum](https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/MATRiX_v1.6.0_Linux_opensource.tar.gz.sha256).
+
+### GitHub Release
+
+Download these five files from the [1.6.0 R2 release](https://github.com/zsibot/matrix/releases/tag/v1.6.0) into one empty directory. Keep their original names. GitHub’s automatic `Source code` archives do not include the simulator.
+
+[Part 001](https://github.com/zsibot/matrix/releases/download/v1.6.0/MATRiX_v1.6.0_Linux_opensource.tar.gz.part-001) · [Part 002](https://github.com/zsibot/matrix/releases/download/v1.6.0/MATRiX_v1.6.0_Linux_opensource.tar.gz.part-002) · [Part 003](https://github.com/zsibot/matrix/releases/download/v1.6.0/MATRiX_v1.6.0_Linux_opensource.tar.gz.part-003) · [Part 004](https://github.com/zsibot/matrix/releases/download/v1.6.0/MATRiX_v1.6.0_Linux_opensource.tar.gz.part-004) · [SHA256SUMS](https://github.com/zsibot/matrix/releases/download/v1.6.0/SHA256SUMS)
+
+In that directory, use Bash to verify and join all four parts in order. Allow 6.59 GB of extra space for the archive. The command will not overwrite an existing archive.
+
+~~~bash
+archive=MATRiX_v1.6.0_Linux_opensource.tar.gz
+sha256sum -c SHA256SUMS &&
+  (set -C && cat "$archive".part-{001..004} > "$archive")
+~~~
+
+If a part fails verification, download that part again and retry. After joining, follow the same verification and extraction steps as for BOS.
 
 ## Verify the archive
 

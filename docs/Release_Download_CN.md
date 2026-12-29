@@ -6,6 +6,10 @@ Linux x86_64 Shipping 完整包共 **6,592,507,326 字节**，已包含补丁 3�
 
 ## 下载与断点续传
 
+任选一个下载源即可。BOS 提供单个完整包，[GitHub Release](#github-release) 提供 4 个分卷，合并后与 BOS 完整包相同。
+
+### BOS
+
 [从 BOS 下载 R2 完整包](https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/revisions/2/MATRiX_v1.6.0_Linux_opensource.tar.gz)，或在空目录运行以下命令。下载中断时，在同一目录重新执行即可续传。完整包和地图均可免登录下载。校验值见[版本元数据](releases/v1.6.0.json)。
 
 ~~~bash
@@ -13,6 +17,22 @@ wget -c https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/revisions/2/MATRiX_v
 ~~~
 
 R2 与原版文件名相同，请分目录保存。原版未完成的下载请继续使用[原地址](https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/MATRiX_v1.6.0_Linux_opensource.tar.gz)和[原版校验文件](https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/MATRiX_v1.6.0_Linux_opensource.tar.gz.sha256)。
+
+### GitHub Release
+
+将 [1.6.0 R2 发布页](https://github.com/zsibot/matrix/releases/tag/v1.6.0) 的以下 5 个文件下载到同一个空目录。请保留原文件名。GitHub 自动生成的 `Source code` 压缩包不含仿真器。
+
+[分卷 001](https://github.com/zsibot/matrix/releases/download/v1.6.0/MATRiX_v1.6.0_Linux_opensource.tar.gz.part-001) · [分卷 002](https://github.com/zsibot/matrix/releases/download/v1.6.0/MATRiX_v1.6.0_Linux_opensource.tar.gz.part-002) · [分卷 003](https://github.com/zsibot/matrix/releases/download/v1.6.0/MATRiX_v1.6.0_Linux_opensource.tar.gz.part-003) · [分卷 004](https://github.com/zsibot/matrix/releases/download/v1.6.0/MATRiX_v1.6.0_Linux_opensource.tar.gz.part-004) · [SHA256SUMS](https://github.com/zsibot/matrix/releases/download/v1.6.0/SHA256SUMS)
+
+在该目录用 Bash 校验 4 个分卷并按顺序合并。请额外预留 6.59 GB 用于生成完整包。命令会保留同名的已有文件。
+
+~~~bash
+archive=MATRiX_v1.6.0_Linux_opensource.tar.gz
+sha256sum -c SHA256SUMS &&
+  (set -C && cat "$archive".part-{001..004} > "$archive")
+~~~
+
+如某个分卷校验失败，重新下载该分卷后再执行。合并后，与 BOS 下载的完整包使用相同的校验和解压步骤。
 
 ## 校验完整包
 
