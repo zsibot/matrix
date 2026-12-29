@@ -22,23 +22,37 @@
 
 ## 快速开始
 
-**MATRiX 1.5.0 Linux 原版（x86_64）** · Shipping · 基础包 7.57 GB · 31 张地图按需下载 · [发布说明](Release_Notes_CN.md)
+**MATRiX 1.6.0 Linux 开源版（x86_64）** · Shipping · 基础包 6.59 GB · 35 张可选地图 · [发布说明](Release_Notes_CN.md)
 
-- **[BOS 完整包](http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/MATRiX_v1.5.0_Linux_opensource.tar.gz)**。下载单个压缩包，直接解压。
-- **[GitHub Release 分卷](https://github.com/zsibot/matrix/releases/tag/v1.5.0)**。下载 4 个分卷并合并，再解压。 [合并命令](Release_Download_CN.md#github-release-分卷)
+**[下载 Linux 完整包](https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/MATRiX_v1.6.0_Linux_opensource.tar.gz)** · [断点续传与 SHA-256 校验](Release_Download_CN.md) · [在线下载或复用地图](Map_DLC_CN.md)
+
+完整包和 35 张地图均可免登录下载。使用 1.5.x 的用户请将 1.6.0 解压到新目录，保留原有地图。
+
+<details>
+<summary>BOS 完整包地址与 SHA-256</summary>
+
+~~~text
+https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/MATRiX_v1.6.0_Linux_opensource.tar.gz
+SHA-256  4efbb5f844171e3870fda615240c3d90b6e56a41e27ddebe614f2ad724348223
+~~~
+
+</details>
 
 **[视频教程 · 在全新的 Linux 系统上首次安装并使用 MATRiX（B 站）](https://www.bilibili.com/video/BV1vj4J67EPv/)**
 
-拿到完整压缩包后，在它所在的目录打开 Linux 终端。运行仿真需要可用的 Vulkan 驱动。
+在支持 Vulkan 的 Linux 桌面环境中，进入已校验的压缩包所在目录，运行以下命令。
 
-```bash
-tar -xzf MATRiX_v1.5.0_Linux_opensource.tar.gz &&
-  cd MATRiX_v1.5.0 && ./UeSim.sh
-```
+~~~bash
+tar -xzf MATRiX_v1.6.0_Linux_opensource.tar.gz &&
+  cd MATRiX_v1.6.0 &&
+  ./UeSim.sh -vulkan -UserDir="$PWD/UeSim"
+~~~
 
-启动后，在资源中心下载一张地图并进入仿真。默认机器人为 `xgb`，已启用内置运控。需要采集数据时，先应用 `config_default.json` 或其他传感器方案。
+在设置界面打开**资源中心 → 检查更新**，在“可下载”中勾选 `House2World`，点击“下载所选”。在“下载任务”中确认安装完成后，返回设置界面选择地图。后续启动请沿用相同的 `-UserDir`。
 
-[首次启动指南](Getting_Started_CN.md) · [断点续传](Release_Download_CN.md#下载与断点续传) · [可选 SHA-256 校验](Release_Download_CN.md#可选-sha-256-校验)
+默认机器人为 `xgb`，已启用内置运控。采集数据前，请先应用 `config_default.json` 或其他传感器方案。
+
+[首次启动指南](Getting_Started_CN.md) · [断点续传](Release_Download_CN.md#下载与断点续传) · [版本元数据](releases/v1.6.0.json)
 
 ## 核心优势
 
@@ -100,7 +114,7 @@ MATRiX 适用于感知、SLAM、传感器融合、合成数据采集和机器人
 
 | 主题 | 文档 |
 |---|---|
-| 下载和升级 | [BOS 下载与校验](Release_Download_CN.md) · [1.5.0 发布说明](Release_Notes_CN.md) |
+| 下载和升级 | [BOS 下载与校验](Release_Download_CN.md) · [1.6.0 发布说明](Release_Notes_CN.md) |
 | 配置和启动 | [上手指南](Getting_Started_CN.md) · [高级配置](Advanced_Configuration_CN.md) |
 | 机器人和地图 | [机器人与地图](Robots_and_Maps_CN.md) · [DLC 安装](Map_DLC_CN.md) · [命令行选图与自定义场景](Map_Startup_CN.md) |
 | 仿真数据 | [传感器方案](Sensor_Schemes_CN.md) · [传感器与 Zenoh](Sensor_and_Communication_CN.md) · [LiDAR 相机投影](Lidar_Camera_Projection_CN.md) |

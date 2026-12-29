@@ -185,6 +185,30 @@
       "mapbag": "CityWorldBundle",
       "map_package": "/Game/Maps/CityWorld",
       "is_open_source": true
+    },
+    {
+      "map": "HospitalWorld",
+      "mapbag": "HospitalWorldBundle",
+      "map_package": "/Game/Maps/HospitalWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "ResidenceWorld",
+      "mapbag": "ResidenceWorldBundle",
+      "map_package": "/Game/Maps/ResidenceWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "EarthquakeHospitalWorld",
+      "mapbag": "EarthquakeHospitalWorldBundle",
+      "map_package": "/Game/Maps/EarthquakeHospitalWorld",
+      "is_open_source": true
+    },
+    {
+      "map": "EarthquakeResidenceWorld",
+      "mapbag": "EarthquakeResidenceWorldBundle",
+      "map_package": "/Game/Maps/EarthquakeResidenceWorld",
+      "is_open_source": true
     }
   ]
 }

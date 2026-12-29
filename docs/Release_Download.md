@@ -1,48 +1,39 @@
-# Download MATRiX 1.5.0 for Linux
+# Download MATRiX 1.6.0 for Linux
 
-[README](../README.md) · [简体中文](Release_Download_CN.md)
+[README](../README.md) · [简体中文](Release_Download_CN.md) · [Release notes](Release_Notes.md)
 
-The 7.57 GB open-source Base is a Linux x86_64 Shipping build with Unreal Engine 5.8.2 and MuJoCo 4.0.1. It was validated on Ubuntu 22.04.5 x86_64 with Vulkan. BOS and GitHub Release provide the same archive with the same SHA-256. The 31 map DLCs are available separately through BOS. [Map DLCs](Map_DLC.md) · [Release notes](Release_Notes.md)
+The Linux x86_64 Shipping archive is **6,592,360,473 bytes**. It includes the simulator and Python tools. Choose from [35 optional maps](MapDataTable_opensource.json) or [reuse a matching PAK](Map_DLC.md). If you already have the archive, [verify it](#verify-the-archive) and skip the download.
 
 ## Download and resume
 
-**BOS complete archive**. Download the full `.tar.gz` in your browser or use the command below. Run the same command again to resume an interrupted download.
+[Download the Base](https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/MATRiX_v1.6.0_Linux_opensource.tar.gz) directly from BOS, or run the command below. Repeat it in the same directory to resume an interrupted transfer. The open-source release is publicly readable. You can skip the access request in the bundled release notes. See [release metadata](releases/v1.6.0.json) for the catalogue snapshot and checksums.
 
-[Download the BOS Base](http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/MATRiX_v1.5.0_Linux_opensource.tar.gz)
+~~~bash
+wget -c https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/MATRiX_v1.6.0_Linux_opensource.tar.gz
+~~~
 
-```bash
-curl -fL -C - -o MATRiX_v1.5.0_Linux_opensource.tar.gz \
-  http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/MATRiX_v1.5.0_Linux_opensource.tar.gz
-```
+## Verify the archive
 
-## GitHub Release parts
+Run this check from the directory containing the archive. Continue only if it prints `OK`.
 
-Open [GitHub Release v1.5.0](https://github.com/zsibot/matrix/releases/tag/v1.5.0) and download `.part-001` through `.part-004` into the same directory. Run the following commands from that directory to join the four parts in order.
+~~~bash
+printf '%s  %s\n' '4efbb5f844171e3870fda615240c3d90b6e56a41e27ddebe614f2ad724348223' 'MATRiX_v1.6.0_Linux_opensource.tar.gz' | sha256sum -c -
+~~~
 
-```bash
-archive=MATRiX_v1.5.0_Linux_opensource.tar.gz
-cat "$archive".part-{001..004} > "$archive"
-```
+## Install and start
 
-## Extract and start
+Use a fresh directory on a Linux desktop with a working Vulkan driver.
 
-Run these commands from the directory containing the complete archive:
+~~~bash
+tar -xzf MATRiX_v1.6.0_Linux_opensource.tar.gz &&
+  cd MATRiX_v1.6.0 &&
+  ./UeSim.sh -vulkan -UserDir="$PWD/UeSim"
+~~~
 
-```bash
-tar -xzf MATRiX_v1.5.0_Linux_opensource.tar.gz &&
-  cd MATRiX_v1.5.0 && ./UeSim.sh
-```
+On the setup screen, open **Resource center → Check for updates**. Select `House2World` under **Available**, click **Download selected**, then follow **Download tasks**. When installation finishes, return to setup and select the map. Keep the same `-UserDir` on later launches.
 
-## Optional SHA-256 verification
+See [Map DLCs](Map_DLC.md) for map updates and [Getting started](Getting_Started.md) for robot and sensor settings. The client can notify you about a newer Base. Follow the release instructions to install it.
 
-For the GitHub parts, save `SHA256SUMS` from the Release alongside all four parts and run `sha256sum -c SHA256SUMS` before joining them.
+## Upgrade from 1.5.x
 
-To verify the complete archive from either download path, place the [SHA-256 file](http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/MATRiX_v1.5.0_Linux_opensource.tar.gz.sha256) next to the archive and run:
-
-```bash
-sha256sum -c MATRiX_v1.5.0_Linux_opensource.tar.gz.sha256
-```
-
-The complete archive SHA-256 is `082d040d7dfa2548a8a06b6cd90c76f77fe4e09863b898c4ea418cfeedbf9e4b`.
-
-When upgrading, keep a backup of your old runtime, migrate the robot, sensor, and network settings you need, and install matching map DLCs. [Getting started](Getting_Started.md) · [Map DLC and offline installation](Map_DLC.md) · [BOS release manifest](http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/release.json) · [Release metadata](releases/v1.5.0.json)
+Install 1.6.0 separately. The old automatic update path and the 1.5.0 GitHub split archives do not deliver this version. Migrate your robot, sensor and network settings selectively. Keep the old installation for rollback.

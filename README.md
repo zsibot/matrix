@@ -22,23 +22,37 @@
 
 ## Quick start
 
-**MATRiX 1.5.0 for Linux x86_64** · Shipping · 7.57 GB Base · 31 separately downloadable maps · [Release notes](docs/Release_Notes.md)
+**MATRiX 1.6.0 for Linux x86_64** · Shipping · 6.59 GB Base · 35 optional maps · [Release notes](docs/Release_Notes.md)
 
-- **[BOS complete archive](http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/MATRiX_v1.5.0_Linux_opensource.tar.gz)**. Download one archive and extract it directly.
-- **[GitHub Release parts](https://github.com/zsibot/matrix/releases/tag/v1.5.0)**. Download all four parts and join them before extracting. [Join command](docs/Release_Download.md#github-release-parts)
+**[Download the Linux archive](https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/MATRiX_v1.6.0_Linux_opensource.tar.gz)** · [Resume and verify SHA-256](docs/Release_Download.md) · [Download or reuse maps](docs/Map_DLC.md)
+
+The Base and all 35 maps are available without signing in. If you use 1.5.x, extract 1.6.0 into a new directory and keep your maps.
+
+<details>
+<summary>BOS archive address and SHA-256</summary>
+
+~~~text
+https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/MATRiX_v1.6.0_Linux_opensource.tar.gz
+SHA-256  4efbb5f844171e3870fda615240c3d90b6e56a41e27ddebe614f2ad724348223
+~~~
+
+</details>
 
 **[Video tutorial · First-time MATRiX setup on a fresh Linux system (Bilibili)](https://www.bilibili.com/video/BV1vj4J67EPv/)**
 
-Once you have the complete archive, open a Linux terminal in the directory containing it. The simulator requires a working Vulkan driver.
+On a Linux desktop with a Vulkan driver, open a terminal in the directory containing the verified archive.
 
-```bash
-tar -xzf MATRiX_v1.5.0_Linux_opensource.tar.gz &&
-  cd MATRiX_v1.5.0 && ./UeSim.sh
-```
+~~~bash
+tar -xzf MATRiX_v1.6.0_Linux_opensource.tar.gz &&
+  cd MATRiX_v1.6.0 &&
+  ./UeSim.sh -vulkan -UserDir="$PWD/UeSim"
+~~~
 
-After launch, download a map in Resource Center and enter the simulation. The default robot is `xgb` with built-in motion control. To collect sensor data, first apply `config_default.json` or another sensor preset.
+On the setup screen, open **Resource center → Check for updates**. Select `House2World` under **Available**, click **Download selected**, then follow **Download tasks**. When installation finishes, return to setup and select the map. Keep the same `-UserDir` on later launches.
 
-[First-run guide](docs/Getting_Started.md) · [Resume a download](docs/Release_Download.md#download-and-resume) · [Optional SHA-256 verification](docs/Release_Download.md#optional-sha-256-verification)
+The default robot is `xgb` with built-in motion control. Apply `config_default.json` or another sensor preset before collecting data.
+
+[First-run guide](docs/Getting_Started.md) · [Resume a download](docs/Release_Download.md#download-and-resume) · [Release metadata](docs/releases/v1.6.0.json)
 
 ## Why MATRiX
 

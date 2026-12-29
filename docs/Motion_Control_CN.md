@@ -119,7 +119,7 @@ python3 Tools/send_gamepad_udp.py --host <仿真器IP> stand
 
 ```text
 workspace/
-├── MATRiX_v1.5.0/
+├── MATRiX_v1.6.0/
 └── MATRiX_Robot_MC-v0.6.4-linux-x86_64/
 ```
 

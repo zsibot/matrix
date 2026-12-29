@@ -2,11 +2,11 @@
 
 [English](Map_Startup.md) · [地图与 DLC](Map_DLC_CN.md)
 
-适用版本为 MATRiX 1.5.0 Linux Shipping。以下命令都在发行包根目录执行。`-UeSimConfig` 选择启动配置，`startup.map` 和 `startup.map_bundle` 指定要进入的地图。`CustomWorld` 是加载 MuJoCo MJCF 场景的地图。
+适用版本为 MATRiX 1.6.0 Linux Shipping。以下命令都在发行包根目录执行。`-UeSimConfig` 选择启动配置，`startup.map` 和 `startup.map_bundle` 指定要进入的地图。`CustomWorld` 是加载 MuJoCo MJCF 场景的地图。
 
 ## 1. 安装地图并生成启动配置
 
-把匹配 1.5.0 的 `House4WorldBundle.pak` 和 `CustomWorldBundle.pak` 放到 `DLC/`。如果文件在其他目录，将 `./DLC` 换成实际路径。
+把匹配 1.6.0 的 `House4WorldBundle.pak` 和 `CustomWorldBundle.pak` 放到 `DLC/`。如果文件在其他目录，将 `./DLC` 换成实际路径。
 
 ```bash
 python3 Tools/install_local_dlc.py --list
@@ -55,7 +55,7 @@ PY
 
 ## 3. 在 CustomWorld 加载带纹理的 XML 场景
 
-[示例 XML](map-startup/example-yard.xml) 描述一个工业训练场。完整示例随 [BOS 基础包](http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/MATRiX_v1.5.0_Linux_opensource.tar.gz) 提供。运行时保留 XML 和包内同级的 `textures/` 文件夹。地面、砖墙和防滑钢板使用 2K 实拍色图，MuJoCo 的几何体提供碰撞，Unreal 用材质、光照和阴影渲染场景。纹理来源见 [素材说明](map-startup/README.md)。
+[示例 XML](map-startup/example-yard.xml) 描述一个工业训练场。完整示例随 [BOS 基础包](Release_Download_CN.md) 提供。运行时保留 XML 和包内同级的 `textures/` 文件夹。地面、砖墙和防滑钢板使用 2K 实拍色图，MuJoCo 的几何体提供碰撞，Unreal 用材质、光照和阴影渲染场景。纹理来源见 [素材说明](map-startup/README.md)。
 
 ```bash
 ./UeSim.sh -UserDir="$PWD/UeSim" \

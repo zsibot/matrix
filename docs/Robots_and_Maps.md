@@ -1,10 +1,10 @@
 # Robots and Maps
 
-The 1.5.0 open-source Linux edition uses `xgb` as its default robot.
+The 1.6.0 open-source Linux edition uses `xgb` as its default robot.
 
 [README](../README.md) | [中文](Robots_and_Maps_CN.md)
 
-This page describes the MATRiX 1.5.0 Linux release. DLCs must match this release and its Unreal Engine build.
+This page describes the MATRiX 1.6.0 Linux release. DLCs must match this release and its Unreal Engine build.
 
 ## Robot models
 
@@ -40,7 +40,7 @@ The model key must match the MJCF selected by `mujoco_model`. Check the in-game 
 </table>
 ## Maps and DLC
 
-Use Resource Center or the bundled offline installer to add maps from BOS. The release catalogue lists the 31 map IDs and matching bundle names, including `Town10World`, `VeniceWorld` and `House4World`. [Map table](MapDataTable_opensource.json) · [DLC installation](Map_DLC.md)
+Use the bundled installer to add maps downloaded from BOS or saved locally. The release catalogue lists the 35 map IDs and matching bundle names, including `Town10World`, `VeniceWorld` and `House4World`. [Map table](MapDataTable_opensource.json) · [DLC installation](Map_DLC.md)
 
 In `CustomWorld`, use `-CustomScene` to load an MJCF scene with textures and collisions. [Tutorial and example](Map_Startup.md)
 

@@ -2,7 +2,7 @@
 
 [中文主页](README_CN.md) | [快速开始](Getting_Started_CN.md)
 
-以下说明依据 MATRiX 1.5.0 Linux 运行包及对应源码整理。
+以下说明依据 MATRiX 1.6.0 Linux 运行包及对应源码整理。
 
 ## 启动与显示
 
@@ -69,11 +69,11 @@ depth_m = R + G / 255
 
 **Q：DLC 应放在哪里？**
 
-在资源中心下载地图，或使用随包安装器保存到 `UeSim/Saved/DLCs/`，启动时传入 `-UserDir="$PWD/UeSim"`。选择与 1.5.0 Linux Shipping 匹配的文件。 [BOS 地图与 DLC](Map_DLC_CN.md)
+在设置界面的“资源中心”选择地图并下载。在线地图保存在 `UeSim/Saved/Packages/map/`，离线安装器使用 `UeSim/Saved/DLCs/`。启动时沿用 `-UserDir="$PWD/UeSim"`。详见[地图与 DLC](Map_DLC_CN.md)。
 
 **Q：添加 DLC 后一定要重启吗？**
 
-界面自动下载完成后可以直接刷新安装状态。手动放置 `.pak` 后应重启 UeSim，使程序重新扫描并挂载。
+在线安装完成后先返回设置界面选图。已加载的地图更新后，按客户端提示重启。使用命令行安装时请先关闭客户端。
 
 **Q：为什么旧文档中的地图 ID 不工作？**
 
@@ -97,7 +97,7 @@ depth_m = R + G / 255
 
 **Q：文档中的 `Tools/` 在哪里？**
 
-1.5.0 Release 包含 `Tools/`。从发布根目录运行 `python3 Tools/<脚本>.py --help`，工具清单见 [Python 工具](Python_Tools_CN.md)。
+1.6.0 Release 包含 `Tools/`。从发布根目录运行 `python3 Tools/<脚本>.py --help`，工具清单见 [Python 工具](Python_Tools_CN.md)。
 
 **Q：官方 Docker 脚本在哪里？**
 

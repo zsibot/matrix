@@ -1,6 +1,22 @@
-# MATRiX 1.5.0 Linux 发布说明
+# MATRiX 1.6.0 Linux 发布说明
 
-本次开源发行版为 Linux x86_64 Shipping，使用 Unreal Engine 5.8.2 与 MuJoCo 4.0.1。基础包可通过 BOS 下载完整包，也可通过 GitHub Release 下载分卷。31 张地图 DLC 通过 BOS 独立分发。 [下载与 SHA-256 校验](Release_Download_CN.md) · [中文主页](README_CN.md)
+[下载与 SHA-256 校验](Release_Download_CN.md) · [中文主页](README_CN.md) · [English](Release_Notes.md)
+
+本版为 Linux x86_64 Shipping 完整包，使用 Unreal Engine 5.8.2 和 MuJoCo 4.0.1，已合并历史修复，支持 35 张独立分发的地图。
+
+## 1.6.0 更新内容
+
+- 保持 Lumen 开启，减小室内静止画面暗部的帧间亮度波动。
+- 优化多路鱼眼相机的图像读回与发布调度。
+- 下载地址迁移至 BOS。可通过[资源中心](Map_DLC_CN.md)下载地图、检查更新。离线安装器同步了地图校验值。
+
+## Linux Vulkan 实测
+
+在配备 RTX 4080 Laptop GPU 的测试机上，House2World 四路鱼眼以每路 20 Hz 为目标连续采样 120 秒。与开源版 1.5.2 相比，每路平均输出从 9.99 Hz 升至 20.00 Hz，接收间隔 P99 从 156.59 ms 降至 78.49 ms。同期主窗口从 50.75 FPS 降至 27.20 FPS。另一次 ForestWorld 四路 RGB 测试未达到每路 15 Hz。实际结果随硬件、地图和传感器配置而异。
+
+## 安装与升级
+
+将[完整包](Release_Download_CN.md)解压到新目录，[复用校验通过的地图](Map_DLC_CN.md)。保留原安装目录用于回退，勿在此版本叠加 1.5.x 补丁。默认机器人为 `xgb`，已启用内置运控。详见[快速上手](Getting_Started_CN.md)和 [Python 工具](../Tools/README.md)。
 
 ## 1.5.0 新增与改进
 
@@ -8,12 +24,6 @@
 - **载入自定义 MJCF/XML 场景。** 启动 `CustomWorld` 时通过 `-CustomScene` 指定场景文件路径。基础包随附工业训练场示例、2K 实拍贴图和图文教程，演示如何替换素材和设置碰撞。 [自定义场景教程](Map_Startup_CN.md#3-在-customworld-加载带纹理的-xml-场景)
 - **启动时在后台检查更新。** 程序直接进入设置。仅当检查成功且发现新版程序或已安装地图有更新时，显示简短提示。没有更新或检查失败时，启动流程照常继续。
 
-## 修复
+### 1.5.0 修复
 
 - **Linux 无窗口 Vulkan 稳定性。** 无窗口渲染会等待 GPU 完成当前帧再继续，修复复杂地图启动时退出以及相机、LiDAR 数据流中断的问题。
-
-## 安装和升级
-
-将基础包解压到新目录，从该目录运行 `./UeSim.sh`。保留旧安装备份，按需迁移机器人、传感器和网络设置。新版默认使用 `xgb` 并启用内置运控。采集数据前请先应用传感器方案。
-
-在资源中心安装与 1.5.0 匹配的地图，也可以使用随包离线安装器核对基础包指纹及 DLC 文件大小和 SHA-256。随包 Python 工具覆盖传感器查看、运动控制、投影、录制和云台。 [地图 DLC](Map_DLC_CN.md) · [快速上手](Getting_Started_CN.md) · [Python 工具](Python_Tools_CN.md)

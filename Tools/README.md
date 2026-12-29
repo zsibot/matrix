@@ -1,11 +1,11 @@
 # MATRiX 用户工具：从启动到采集数据
 
-以下命令在已解压的 MATRiX 1.5.0 BOS 基础包中执行。 [BOS 下载与校验](../docs/Release_Download_CN.md)
+以下命令在已解压的 MATRiX 1.6.0 BOS 基础包中执行。 [BOS 下载与校验](../docs/Release_Download_CN.md)
 
 适用于 Linux 发行包。所有命令都在包含 `UeSim.sh`、`UeSim/`、`Tools/` 的发行目录运行。
 Python 工具不会替你开启传感器；先在仿真界面选择地图、机器人和传感器方案，再开始仿真。
 
-离线准备地图见 [DLC 指南](../docs/Map_DLC_CN.md)。
+在设置界面打开“资源中心”即可下载地图。批量更新已安装地图可使用仓库中的 [online_maps.py](online_maps.py)，命令与离线复用步骤见 [DLC 指南](../docs/Map_DLC_CN.md)。
 
 ## 先完成一次最小流程
 

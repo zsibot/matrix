@@ -1,4 +1,4 @@
-# MATRiX 1.5.0 快速上手
+# MATRiX 1.6.0 快速上手
 
 [中文主页](README_CN.md) · [English](Getting_Started.md)
 
@@ -6,17 +6,21 @@
 
 ## 1. 下载并启动
 
-按照 [下载指南](Release_Download_CN.md) 下载并解压 Linux x86_64 基础包。在支持 Vulkan 的 Linux 桌面会话中进入解压后的 `MATRiX_v1.5.0` 目录。
+按照 [下载指南](Release_Download_CN.md) 下载并解压 Linux x86_64 基础包。在支持 Vulkan 的 Linux 桌面会话中进入解压后的 `MATRiX_v1.6.0` 目录。
 
 ```bash
-./UeSim.sh -Windowed -ResX=1280 -ResY=720
+./UeSim.sh -vulkan -UserDir="$PWD/UeSim" -Windowed -ResX=1280 -ResY=720
 ```
 
-程序直接进入设置。更新检查在后台进行，发现可用更新时会显示简短提示。
+程序启动后进入设置。旧版本需要手动安装 1.6.0。
 
 ## 2. 选择机器人并安装地图
 
-默认机器人为 `xgb`，内置运控已启用。在资源中心下载地图，或从 BOS 获取匹配的 `.pak` 后用随包工具离线安装。 [地图与 DLC](Map_DLC_CN.md)
+默认机器人为 `xgb`，已启用内置运控。
+
+在设置界面打开**资源中心 → 检查更新**，在“可下载”中勾选 `House2World`，点击“下载所选”。在“下载任务”中确认安装完成后，返回设置界面选择地图。后续启动请沿用相同的 `-UserDir`。
+
+已安装地图的新版本会出现在“可更新”中。命令行和离线安装见[地图与 DLC](Map_DLC_CN.md)。
 
 ## 3. 启用并接收传感器数据
 

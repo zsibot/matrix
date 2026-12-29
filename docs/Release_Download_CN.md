@@ -1,48 +1,39 @@
-# 下载 MATRiX 1.5.0 Linux 开源版
+# 下载 MATRiX 1.6.0 Linux 版
 
-[中文主页](README_CN.md) · [English](Release_Download.md)
+[中文主页](README_CN.md) · [English](Release_Download.md) · [发布说明](Release_Notes_CN.md)
 
-基础包为 Linux x86_64 Shipping（7.57 GB），使用 Unreal Engine 5.8.2 和 MuJoCo 4.0.1，在 Ubuntu 22.04.5 x86_64 上通过 Vulkan 验收。BOS 和 GitHub Release 提供同一个基础包，使用同一份 SHA-256。31 张地图 DLC 通过 BOS 独立分发。 [地图与 DLC](Map_DLC_CN.md) · [发布说明](Release_Notes_CN.md)
+Linux x86_64 Shipping 完整包共 **6,592,360,473 字节**，内含仿真程序和 Python 工具。可按需选择 [35 张地图](MapDataTable_opensource.json)，也可[复用匹配的 PAK](Map_DLC_CN.md)。已有压缩包的用户可直接[校验完整包](#校验完整包)。
 
 ## 下载与断点续传
 
-**BOS 完整包**。浏览器可以直接下载完整的 `.tar.gz`。用命令行下载时，重新运行同一条命令即可续传。
+[直接下载完整包](https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/MATRiX_v1.6.0_Linux_opensource.tar.gz)，或运行下方命令。中断后在原目录重复执行即可续传。开源版已开放匿名只读下载，可跳过包内旧说明中的授权步骤。[版本元数据](releases/v1.6.0.json) 包含地图清单快照和校验值。
 
-[下载 BOS 基础包](http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/MATRiX_v1.5.0_Linux_opensource.tar.gz)
+~~~bash
+wget -c https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/MATRiX_v1.6.0_Linux_opensource.tar.gz
+~~~
 
-```bash
-curl -fL -C - -o MATRiX_v1.5.0_Linux_opensource.tar.gz \
-  http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/MATRiX_v1.5.0_Linux_opensource.tar.gz
-```
+## 校验完整包
 
-## GitHub Release 分卷
+在压缩包所在目录运行下列命令，确认输出 `OK` 后再解压。
 
-打开 [GitHub Release v1.5.0](https://github.com/zsibot/matrix/releases/tag/v1.5.0)，将 `.part-001` 到 `.part-004` 下载到同一目录。从该目录运行下面的命令，按顺序合并为一个完整压缩包。
+~~~bash
+printf '%s  %s\n' '4efbb5f844171e3870fda615240c3d90b6e56a41e27ddebe614f2ad724348223' 'MATRiX_v1.6.0_Linux_opensource.tar.gz' | sha256sum -c -
+~~~
 
-```bash
-archive=MATRiX_v1.5.0_Linux_opensource.tar.gz
-cat "$archive".part-{001..004} > "$archive"
-```
+## 安装与启动
 
-## 解压和启动
+在支持 Vulkan 的 Linux 桌面环境中，将校验通过的完整包放到新目录并执行以下命令。
 
-在完整压缩包所在目录执行：
+~~~bash
+tar -xzf MATRiX_v1.6.0_Linux_opensource.tar.gz &&
+  cd MATRiX_v1.6.0 &&
+  ./UeSim.sh -vulkan -UserDir="$PWD/UeSim"
+~~~
 
-```bash
-tar -xzf MATRiX_v1.5.0_Linux_opensource.tar.gz &&
-  cd MATRiX_v1.5.0 && ./UeSim.sh
-```
+在设置界面打开**资源中心 → 检查更新**，在“可下载”中勾选 `House2World`，点击“下载所选”。在“下载任务”中确认安装完成后，返回设置界面选择地图。后续启动请沿用相同的 `-UserDir`。
 
-## 可选 SHA-256 校验
+地图更新见[地图与 DLC](Map_DLC_CN.md)，机器人和传感器配置见[首次启动指南](Getting_Started_CN.md)。客户端可提示有新版基础包，请按相应版本的发布说明安装。
 
-GitHub 分卷可在合并前通过 Release 中的 `SHA256SUMS` 逐个检查。将它和 4 个分卷放在同一目录，执行 `sha256sum -c SHA256SUMS`。
+## 从 1.5.x 升级
 
-还可校验直接下载或合并后的完整包。将 [SHA-256 文件](http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/MATRiX_v1.5.0_Linux_opensource.tar.gz.sha256) 放在压缩包旁边，在同一目录执行：
-
-```bash
-sha256sum -c MATRiX_v1.5.0_Linux_opensource.tar.gz.sha256
-```
-
-完整包的 SHA-256 为 `082d040d7dfa2548a8a06b6cd90c76f77fe4e09863b898c4ea418cfeedbf9e4b`。
-
-升级时保留旧运行目录，按需迁移机器人、传感器和网络字段，并另行安装匹配的地图。 [快速上手](Getting_Started_CN.md) · [DLC 下载与离线安装](Map_DLC_CN.md) · [BOS 发布清单](http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/release.json) · [版本元数据](releases/v1.5.0.json)
+请单独安装 1.6.0。旧自动更新入口和 GitHub 上的 1.5.0 分卷都无法升级到此版本。按需迁移机器人、传感器和网络设置，保留旧目录用于回退。

@@ -1,4 +1,4 @@
-# Getting started with MATRiX 1.5.0
+# Getting started with MATRiX 1.6.0
 
 [README](../README.md) · [简体中文](Getting_Started_CN.md)
 
@@ -6,17 +6,21 @@
 
 ## 1. Download and launch
 
-Follow the [download guide](Release_Download.md) to download and extract the Linux x86_64 Base. Open a terminal in the extracted `MATRiX_v1.5.0` directory in a Linux desktop session with a Vulkan driver.
+Follow the [download guide](Release_Download.md) to download and extract the Linux x86_64 Base. Open a terminal in the extracted `MATRiX_v1.6.0` directory in a Linux desktop session with a Vulkan driver.
 
 ```bash
-./UeSim.sh -Windowed -ResX=1280 -ResY=720
+./UeSim.sh -vulkan -UserDir="$PWD/UeSim" -Windowed -ResX=1280 -ResY=720
 ```
 
-Setup opens immediately. Update checks run in the background and display a small notice when an update is available.
+The simulator opens the setup screen. Upgrading from an older release requires a manual installation.
 
 ## 2. Choose a robot and install a map
 
-The default robot is `xgb` and built-in motion control is enabled. Download a map in Resource Center or install a compatible `.pak` from BOS with the bundled tool. [Map DLCs](Map_DLC.md)
+The default robot is `xgb` with built-in motion control.
+
+On the setup screen, open **Resource center → Check for updates**. Select `House2World` under **Available**, click **Download selected**, then follow **Download tasks**. When installation finishes, return to setup and select the map. Keep the same `-UserDir` on later launches.
+
+Use **Updates** for installed maps. See [Map DLCs](Map_DLC.md) for command-line and offline installation.
 
 ## 3. Enable sensors and receive data
 

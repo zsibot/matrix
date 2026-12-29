@@ -2,7 +2,7 @@
 
 [中文](Map_Startup_CN.md) · [Maps and DLC](Map_DLC.md)
 
-These steps apply to MATRiX 1.5.0 Linux Shipping. Run the commands from the distribution root. `-UeSimConfig` selects a launch profile. `startup.map` and `startup.map_bundle` select the map. Use `CustomWorld` to load a MuJoCo MJCF scene.
+These steps apply to MATRiX 1.6.0 Linux Shipping. Run the commands from the distribution root. `-UeSimConfig` selects a launch profile. `startup.map` and `startup.map_bundle` select the map. Use `CustomWorld` to load a MuJoCo MJCF scene.
 
 ## 1. Install the maps and create launch profiles
 
@@ -55,7 +55,7 @@ Rerunning the command recreates the selected `launch-*.json` files. To use an ex
 
 ## 3. Load a textured scene in CustomWorld
 
-The [example XML](map-startup/example-yard.xml) describes an industrial training yard. Use the copy in the [BOS Base archive](http://39.96.31.125:18080/bos/matrix/1.5.0/Linux/MATRiX_v1.5.0_Linux_opensource.tar.gz), together with its sibling `textures/` folder. The concrete, brick and treadplate use 2K photographed base-color textures. MuJoCo geometry provides collisions while Unreal renders the materials, light and shadows. See [texture credits](map-startup/README.md).
+The [example XML](map-startup/example-yard.xml) describes an industrial training yard. Use the copy in the [BOS Base archive](Release_Download.md), together with its sibling `textures/` folder. The concrete, brick and treadplate use 2K photographed base-color textures. MuJoCo geometry provides collisions while Unreal renders the materials, light and shadows. See [texture credits](map-startup/README.md).
 
 ```bash
 ./UeSim.sh -UserDir="$PWD/UeSim" \

@@ -1,10 +1,10 @@
 # 机器人与地图
 
-1.5.0 开源 Linux 版的默认机器人为 `xgb`。
+1.6.0 开源 Linux 版的默认机器人为 `xgb`。
 
 [中文主页](README_CN.md) | [English](Robots_and_Maps.md)
 
-本文说明 MATRiX 1.5.0 Linux 运行包。地图 DLC 必须与该版本及其 Unreal Engine 构建匹配。
+本文说明 MATRiX 1.6.0 Linux 运行包。地图 DLC 必须与该版本及其 Unreal Engine 构建匹配。
 
 ## 机器人模型
 
@@ -38,9 +38,9 @@
     <td></td>
   </tr>
 </table>
-## 31 张地图与 DLC
+## 35 张地图与 DLC
 
-在资源中心选择并下载地图，或从 BOS 获取对应的 `.pak` 后用随包工具离线安装。查找 `Town10World`、`VeniceWorld`、`House4World` 等地图及其包名时，以本版目录为准。 [31 张地图表](MapDataTable_opensource.json) · [DLC 安装](Map_DLC_CN.md)
+使用随包安装器安装从 BOS 下载或本地已有的 `.pak`。查找 `Town10World`、`VeniceWorld`、`House4World` 等地图及其包名时，以本版目录为准。 [35 张地图表](MapDataTable_opensource.json) · [DLC 安装](Map_DLC_CN.md)
 
 `CustomWorld` 支持用 `-CustomScene` 加载带纹理与碰撞的 MJCF 场景。 [图文教程](Map_Startup_CN.md)
 

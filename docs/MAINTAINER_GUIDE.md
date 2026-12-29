@@ -2,7 +2,7 @@
 
 [README](../README.md) | [Contributing](../CONTRIBUTING.md)
 
-This guide covers the public 1.5.0 Linux Shipping release. The published artifact is identified by the BOS manifest and the SHA-256 recorded in the [release metadata](releases/v1.5.0.json). The public repository maintains documentation, examples and companion tools. The Unreal project and the executable runtime are managed separately.
+This guide covers the public 1.6.0 Linux Shipping release. The published artifact is identified by the BOS manifest and the SHA-256 recorded in the [release metadata](releases/v1.6.0.json). The public repository maintains documentation, examples and companion tools. The Unreal project and the executable runtime are managed separately.
 
 ## Runtime architecture
 
@@ -102,7 +102,7 @@ Public controllers include `xgb`, `xg2`, `xgw`, `xgw2`, `zgws`, `zgwt`, `zgwsarm
 
 ## DLC and map releases
 
-The 1.5.0 BOS release separates the Base from 31 map packages. Test the index, resource-center installation, the bundled offline installer, map loading and command-line startup. The [map guide](Map_DLC.md) documents the public package names and verifies the packaged Base and DLC share a fingerprint.
+The 1.6.0 BOS release separates the Base from 35 map packages. Test the index, resource-center installation, the bundled offline installer, map loading and command-line startup. The [map guide](Map_DLC.md) documents the public package names and verifies the packaged Base and DLC share a fingerprint.
 
 ## Platform and release checks
 
@@ -128,8 +128,8 @@ Never commit router credentials, service tokens, private endpoints, licensed eng
 ## Verify the BOS release
 
 1. Read the BOS release manifest and confirm the archive name, byte size and SHA-256 against its companion checksum.
-2. Check publicly accessible byte ranges, the map index and the downloadable DLC file sizes.
-3. Keep `VERSION`, the [release metadata](releases/v1.5.0.json), both readmes, and the download and upgrade guides in sync.
+2. Test anonymous byte ranges for the archive and each map. Match the published snapshot to the release manifest. Check edition, compatibility, revision history and checksums before refreshing the live index. Keep signed URLs out of Git.
+3. Keep `VERSION`, the [release metadata](releases/v1.6.0.json), both readmes, and the download and upgrade guides in sync.
 4. Run `python3 scripts/ci/check_repo.py` to check local links, Bash and Python syntax, and release metadata.
 
 `scripts/build_release.sh` reproduces the historical split-package workflow. The current BOS Base comes from the tested Linux Shipping build. Generated runtime archives remain local to the release workspace.
