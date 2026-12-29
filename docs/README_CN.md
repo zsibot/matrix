@@ -22,6 +22,9 @@
 
 ## 快速开始
 
+> [!IMPORTANT]
+> **如果旧版 MATRiX 无法下载地图，请[升级到最新版本](https://github.com/zsibot/matrix/releases/latest)。** 云服务迁移后，旧版的部分在线功能已失效。
+
 **MATRiX 1.6.0 R2 Linux 开源版（x86_64）** · Shipping · 基础包 6.59 GB · 35 张可选地图 · [发布说明](Release_Notes_CN.md)
 
 **[下载 Linux 完整包](https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/revisions/2/MATRiX_v1.6.0_Linux_opensource.tar.gz)** · [断点续传与 SHA-256 校验](Release_Download_CN.md) · [在线下载或复用地图](Map_DLC_CN.md)

@@ -22,6 +22,9 @@
 
 ## Quick start
 
+> [!IMPORTANT]
+> **If you can’t download maps in an older version of MATRiX, [upgrade to the latest release](https://github.com/zsibot/matrix/releases/latest).** Some online features in older versions stopped working after we migrated our cloud services.
+
 **MATRiX 1.6.0 R2 for Linux x86_64** · Shipping · 6.59 GB Base · 35 optional maps · [Release notes](docs/Release_Notes.md)
 
 **[Download the Linux archive](https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/revisions/2/MATRiX_v1.6.0_Linux_opensource.tar.gz)** · [Resume and verify SHA-256](docs/Release_Download.md) · [Download or reuse maps](docs/Map_DLC.md)
