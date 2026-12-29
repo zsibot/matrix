@@ -26,7 +26,9 @@
 
 **[Download the Linux archive](https://zskj-infra.bj.bcebos.com/matrix/1.6.0/Linux/MATRiX_v1.6.0_Linux_opensource.tar.gz)** · [Resume and verify SHA-256](docs/Release_Download.md) · [Download or reuse maps](docs/Map_DLC.md)
 
-The Base and all 35 maps are available without signing in. If you use 1.5.x, extract 1.6.0 into a new directory and keep your maps.
+Already on 1.6.0? [Enable online patches](#online-patches) once to keep your maps and avoid another 6.59 GB download.
+
+The Base and 35 maps are available without signing in. For a new installation or an upgrade from 1.5.x, extract 1.6.0 into a new directory.
 
 <details>
 <summary>BOS archive address and SHA-256</summary>
@@ -40,12 +42,29 @@ SHA-256  4efbb5f844171e3870fda615240c3d90b6e56a41e27ddebe614f2ad724348223
 
 **[Video tutorial · First-time MATRiX setup on a fresh Linux system (Bilibili)](https://www.bilibili.com/video/BV1vj4J67EPv/)**
 
-On a Linux desktop with a Vulkan driver, open a terminal in the directory containing the verified archive.
+On a Linux desktop with Vulkan, open a terminal in the directory containing the verified archive.
 
 ~~~bash
 tar -xzf MATRiX_v1.6.0_Linux_opensource.tar.gz &&
-  cd MATRiX_v1.6.0 &&
-  ./UeSim.sh -vulkan -UserDir="$PWD/UeSim"
+  cd MATRiX_v1.6.0
+~~~
+
+### Online patches
+
+Close the simulator. In the directory containing `UeSim.sh`, run this once to install **Patch 2** and enable startup checks. The download is about 19 MB for an unpatched installation. You’ll need `wget`, `zstd` and system Python 3.10+ with `cryptography`.
+
+~~~bash
+wget -O matrix-setup-1.6.0.sh https://zskj-infra.bj.bcebos.com/matrix/deployment/opensource/Linux/v1.6.0/update_latest.sh &&
+  printf '%s  %s\n' 'b1dfa41d3318abc5fd7cfab73961114c1f8777bfb3f49b4532b1aceaf1fff6d8' 'matrix-setup-1.6.0.sh' | sha256sum -c - &&
+  bash matrix-setup-1.6.0.sh
+~~~
+
+On later launches, **Update now** (立即更新) installs the signed patch and restarts the simulator. Choose **Later** (暂不更新) to continue to setup. You can also run `./update_latest.sh --check` to preview changes and `./update_latest.sh` to install them after closing the simulator. [Offline installation, verification and rollback](docs/Release_Download.md#online-patches)
+
+### Launch and choose a map
+
+~~~bash
+./UeSim.sh -vulkan -UserDir="$PWD/UeSim"
 ~~~
 
 On the setup screen, open **Resource center → Check for updates**. Select `House2World` under **Available**, click **Download selected**, then follow **Download tasks**. When installation finishes, return to setup and select the map. Keep the same `-UserDir` on later launches.

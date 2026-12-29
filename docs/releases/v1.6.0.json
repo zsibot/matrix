@@ -36,5 +36,19 @@
   "map_index_generation": 6,
   "map_index_snapshot_url": "https://zskj-infra.bj.bcebos.com/matrix/v2/opensource/Linux/index-1.6.0-g6.json",
   "map_index_snapshot_sha256": "fbe2e847e5a84f80b6ca5a32d676a54ef6dacc0eb60065a6e0b328b0dfd7390c",
-  "release_manifest_sha256": "d0e329e231cd2afd50f1e3c3d677132b37ca3c9e5bad258d33ac08b7974141fe"
+  "release_manifest_sha256": "d0e329e231cd2afd50f1e3c3d677132b37ca3c9e5bad258d33ac08b7974141fe",
+  "program_updates": {
+    "channel_url": "https://zskj-infra.bj.bcebos.com/matrix/deployment/opensource/Linux/v1.6.0/latest.json",
+    "generation": 2,
+    "patch_id": "oss-160-2",
+    "catalogue_snapshot_url": "https://zskj-infra.bj.bcebos.com/matrix/deployment/opensource/Linux/v1.6.0/catalogues/2.json",
+    "catalogue_snapshot_sha256": "79307b5e2ac52aa06b405afccc8aaa0315cee9c2fdd35f794bbbe865a897e08e",
+    "bootstrap_url": "https://zskj-infra.bj.bcebos.com/matrix/deployment/opensource/Linux/v1.6.0/update_latest.sh",
+    "bootstrap_sha256": "b1dfa41d3318abc5fd7cfab73961114c1f8777bfb3f49b4532b1aceaf1fff6d8",
+    "offline_kit_url": "https://zskj-infra.bj.bcebos.com/matrix/deployment/opensource/Linux/v1.6.0/MATRiX-OpenPatch-1.6.0.tar.gz",
+    "offline_kit_sha256": "95e3e31d86574c5f8bb9d11fee244ed188b626cb3ddedbc2901b9bad7a603521",
+    "from_base_download_bytes": 19019106,
+    "from_patch_1_download_bytes": 14662,
+    "patched_runtime_sha256": "c469c46f2c0c152e011c1f93f3ef49d5afa42a6a1a1d5f231f48ea274ce43e8f"
+  }
 }

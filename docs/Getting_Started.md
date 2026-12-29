@@ -12,7 +12,7 @@ Follow the [download guide](Release_Download.md) to download and extract the Lin
 ./UeSim.sh -vulkan -UserDir="$PWD/UeSim" -Windowed -ResX=1280 -ResY=720
 ```
 
-The simulator opens the setup screen. Upgrading from an older release requires a manual installation.
+The simulator opens the setup screen. [Enable online patches](Release_Download.md#online-patches) once to get startup notifications for program updates. For upgrades from 1.5.x, install the 1.6.0 Base first.
 
 ## 2. Choose a robot and install a map
 

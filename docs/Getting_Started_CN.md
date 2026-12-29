@@ -12,7 +12,7 @@
 ./UeSim.sh -vulkan -UserDir="$PWD/UeSim" -Windowed -ResX=1280 -ResY=720
 ```
 
-程序启动后进入设置。旧版本需要手动安装 1.6.0。
+程序启动后进入设置。首次[启用在线补丁](Release_Download_CN.md#在线补丁)后，启动时将自动检查程序更新。使用 1.5.x 时请先安装 1.6.0 完整包。
 
 ## 2. 选择机器人并安装地图
 

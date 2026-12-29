@@ -4,6 +4,10 @@
 
 This full Linux x86_64 Shipping release uses Unreal Engine 5.8.2 and MuJoCo 4.0.1. It includes previous fixes and supports 35 separately distributed maps.
 
+## Online patches
+
+[Patch 2](Release_Download.md#online-patches) is cumulative. It adds the command-line map updater and includes Patch 1, which introduced signed program updates, startup notifications and rollback. The original 1.6.0 archive needs a one-time setup. Compatible patches preserve your maps and settings.
+
 ## Changes in 1.6.0
 
 - Reduced frame-to-frame brightness variation in dark areas of stationary indoor views with Lumen enabled.
